@@ -2549,7 +2549,7 @@ html.control-glass-svg-ok #visual-guide-btn:hover{
 <div id="apple-music-modal" class="modal-mask">
   <div class="modal apple-music-modal">
     <h2>Apple Music</h2>
-    <div class="desc">Mineradio 直接复用系统 Music.app 已登录的 Apple Music 订阅，在当前界面控制完整歌曲播放、暂停、进度和音量。</div>
+    <div class="desc">Mineradio 只复用当前这台 Mac 的 Music.app 登录账户，不包含开发者账号。在当前界面控制完整歌曲播放、暂停、进度和音量。</div>
     <div class="apple-music-fields">
       <label class="apple-music-field">
         <span>STOREFRONT</span>
@@ -17402,20 +17402,11 @@ function closeAppleMusicModal() {
 async function refreshAppleMusicSystemStatus(updateLoginPanel) {
   var api = window.desktopWindow;
   var previousStatus = appleMusicSystemStatus;
-  var savedAccountName = localStorage.getItem('mineradio-apple-account-name') || '';
   if (!api || typeof api.getAppleMusicStatus !== 'function') {
     appleMusicSystemStatus = { ok: false, error: '仅 macOS 桌面版支持系统 Apple Music 会话' };
   } else {
     try {
       appleMusicSystemStatus = await api.getAppleMusicStatus();
-      if (appleMusicSystemStatus && appleMusicSystemStatus.accessibilityTrusted
-        && !appleMusicSystemStatus.accountName && ((previousStatus && previousStatus.accountName) || savedAccountName)) {
-        appleMusicSystemStatus.accountName = (previousStatus && previousStatus.accountName) || savedAccountName;
-        appleMusicSystemStatus.signedIn = true;
-      }
-      if (appleMusicSystemStatus && appleMusicSystemStatus.accountName) {
-        localStorage.setItem('mineradio-apple-account-name', appleMusicSystemStatus.accountName);
-      }
     } catch (e) {
       appleMusicSystemStatus = { ok: false, error: String(e && e.message || e) };
     }
@@ -17426,12 +17417,12 @@ async function refreshAppleMusicSystemStatus(updateLoginPanel) {
   if (!status.accessibilityTrusted) {
     message = '需要允许一次“辅助功能”权限，之后会直接使用 Music.app 已登录账户。';
     tone = 'fail';
-  } else if (status.accountName) {
+  } else if (status.signedIn && status.accountName) {
     message = '已识别系统 Apple Music 账户：' + status.accountName;
     tone = 'good';
-  } else if (status.ok !== false) {
-    message = '已连接系统 Music.app，可直接播放完整歌曲。';
-    tone = 'good';
+  } else if (status.ok !== false && !status.signedIn) {
+    message = '当前 Music.app 未识别到登录账户，请先用你自己的 Apple ID 登录。';
+    tone = 'fail';
   } else {
     message = status.error || '暂时无法连接系统 Music.app';
     tone = 'fail';
@@ -24040,6 +24031,7 @@ function hasAnyPlatformLogin() {
 function hasAppleMusicSession() {
   return !!(appleMusicSystemStatus
     && appleMusicSystemStatus.accessibilityTrusted
+    && appleMusicSystemStatus.signedIn
     && appleMusicSystemStatus.ok !== false);
 }
 function firstLoggedProvider() {
@@ -24231,7 +24223,7 @@ function updateLoginProviderUi() {
   if (appleBtn) appleBtn.classList.toggle('active', isApple);
   if (title) title.textContent = isApple ? 'Apple Music 系统会话' : ('扫码登录' + meta.label);
   if (desc) desc.innerHTML = isApple
-    ? '直接复用系统 <b>Music.app</b> 已登录的 Apple Music 账户，在 Mineradio 内控制完整歌曲播放。'
+    ? '每台 Mac 只读取这台电脑上 <b>Music.app</b> 当前登录的 Apple Music 账户，不会携带开发者的账号。在 Mineradio 内可控制完整歌曲播放。'
     : (isQQ
     ? '打开 <b>QQ 音乐官方网页登录窗口</b> 扫码，成功后会自动同步账号会话。'
     : (canOpenNeteaseWeb
@@ -24254,7 +24246,7 @@ function updateLoginProviderUi() {
     var cardLabel = qqCard.querySelector('span');
     if (cardMark) cardMark.textContent = isApple ? 'AM' : (isQQ ? 'QQ' : 'NE');
     if (cardLabel) cardLabel.textContent = isApple
-      ? '使用系统已登录账户'
+      ? '连接本机 Music.app 账户'
       : (isQQ
       ? (qqWebLoginBusy ? '等待扫码确认' : '打开官方扫码窗口')
       : (neteaseWebLoginBusy ? '等待扫码确认' : '打开官方登录窗口'));
@@ -24262,9 +24254,9 @@ function updateLoginProviderUi() {
   if (st) {
     st.className = (isQQ || isApple) ? 'preview' : '';
     st.textContent = isApple
-      ? (appleMusicSystemStatus && appleMusicSystemStatus.accountName
+      ? (appleMusicSystemStatus && appleMusicSystemStatus.signedIn && appleMusicSystemStatus.accountName
         ? ('已识别系统账户：' + appleMusicSystemStatus.accountName)
-        : '正在检测系统 Music.app 会话')
+        : '检测本机 Music.app 当前登录账户')
       : (isQQ
       ? (qqLoginStatus.loggedIn ? ('已保存 QQ 音乐会话 · ' + (qqLoginStatus.nickname || '')) : '点击“扫码登录”打开 QQ 音乐官方窗口')
       : (canOpenNeteaseWeb ? '点击“网页登录”打开网易云官方窗口' : '正在生成二维码…'));
@@ -24350,7 +24342,7 @@ async function openAppleMusicLogin() {
       await new Promise(function(resolve){ setTimeout(resolve, 500); });
       status = await refreshAppleMusicSystemStatus(true);
     }
-    if (status.accessibilityTrusted) {
+    if (status.accessibilityTrusted && status.signedIn) {
       if (statusEl) {
         statusEl.textContent = status.accountName
           ? ('已识别系统 Apple Music 账户：' + status.accountName)
@@ -24361,6 +24353,13 @@ async function openAppleMusicLogin() {
       if (document.getElementById('login-modal').classList.contains('show')) {
         setTimeout(enterAppleMusicFromLogin, 260);
       }
+    } else if (status.accessibilityTrusted) {
+      if (typeof api.openAppleMusicApp === 'function') await api.openAppleMusicApp();
+      if (statusEl) {
+        statusEl.textContent = '请在 Music.app 中登录你自己的 Apple ID，完成后返回点击“检测系统会话”';
+        statusEl.className = 'fail';
+      }
+      showToast('请先在 Music.app 登录当前使用者自己的 Apple ID');
     } else if (statusEl) {
       statusEl.textContent = '权限尚未开启，请在“系统设置 > 隐私与安全性 > 辅助功能”中允许后重试';
       statusEl.className = 'fail';

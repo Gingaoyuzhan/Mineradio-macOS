@@ -1,7 +1,7 @@
 {
   "name": "mineradio",
   "productName": "Mineradio",
-  "version": "1.1.1-mac.1",
+  "version": "1.1.1-mac.2",
   "description": "Mineradio macOS 移植版，复用系统 Apple Music 播放能力，并支持天气电台、歌词舞台、粒子视觉和 3D 歌单架。",
   "author": "XxHuberrr (original), Gingaoyuzhan (macOS port)",
   "main": "desktop/main.js",

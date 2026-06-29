@@ -24,6 +24,10 @@ its own local listening history to populate the home recommendations, continue
 listening, listening profile, playlist panel, and 3D shelf. It does not claim to
 expose Apple's private personalized recommendation service.
 
+Each installation uses the Apple ID currently signed into Music.app on that
+Mac. The package contains no developer Apple ID, account token, cookie, or
+reusable Apple Music login state.
+
 The port does not extract DRM media URLs or redistribute Apple Music content.
 Protected audio is decoded and output only by Apple's Music.app. Raw spectrum
 analysis remains unavailable for this external playback path.
