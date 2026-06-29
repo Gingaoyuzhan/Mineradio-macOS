@@ -13,9 +13,9 @@ Mineradio 使用了以下第三方项目或服务。各项目版权归其原作�
 
 ## Third-party Services
 
-Mineradio 可能与网易云音乐、QQ 音乐等第三方音乐服务进行用户自有账号相关的本地客户端交互。
+Mineradio 可能与网易云音乐、QQ 音乐及 Apple Music 等第三方音乐服务进行用户自有账号相关的本地客户端交互。
 
-Mineradio 不是任何音乐平台的官方客户端，也不隶属于网易云音乐、QQ 音乐或腾讯音乐娱乐集团。请用户自行遵守对应平台的服务协议、版权规则和会员权益规则。
+Mineradio 不是任何音乐平台的官方客户端，也不隶属于 Apple、网易云音乐、QQ 音乐或腾讯音乐娱乐集团。请用户自行遵守对应平台的服务协议、版权规则和会员权益规则。
 
 ## Original Design
 
@@ -24,3 +24,9 @@ Mineradio 名称、MR Logo、界面视觉设计、启动动画方向、粒子视
 emily 作为 Mineradio 早期视觉底层想法与 `emily` 视觉预设改进方向的共创者和灵感来源之一，特此致谢。
 
 感谢小天才e宝、应春日、锋将军、軌跡、林中、骊、风痕、花椰菜🥦在早期体验、测试反馈和发布准备中的帮助。
+
+## Modified Version
+
+This source tree includes a macOS port prepared on 2026-06-28. The original
+Mineradio project, name, visual design, and upstream implementation remain
+copyright (C) 2026 XxHuberrr. See `PORTING.md` for the port scope.

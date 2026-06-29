@@ -1,15 +1,19 @@
 {
   "name": "mineradio",
   "productName": "Mineradio",
-  "version": "1.1.1",
-  "description": "沉浸式音乐播放器，融合天气电台、歌词舞台、粒子视觉和 3D 歌单架。",
-  "author": "Mineradio",
+  "version": "1.1.1-mac.1",
+  "description": "Mineradio macOS 移植版，复用系统 Apple Music 播放能力，并支持天气电台、歌词舞台、粒子视觉和 3D 歌单架。",
+  "author": "XxHuberrr (original), Gingaoyuzhan (macOS port)",
   "main": "desktop/main.js",
   "private": true,
   "scripts": {
-    "start": "electron .",
+    "start": "npm run build:native:mac && electron .",
+    "build:native:mac": "node scripts/build-apple-music-bridge.js",
     "build:win": "electron-builder --win nsis",
-    "build:win:dir": "electron-builder --win dir"
+    "build:win:dir": "electron-builder --win dir",
+    "build:mac": "npm run build:native:mac && electron-builder --mac --universal",
+    "build:mac:arm64": "npm run build:native:mac && electron-builder --mac --arm64",
+    "build:mac:dir": "npm run build:native:mac && electron-builder --mac dir --arm64"
   },
   "build": {
     "appId": "com.mineradio.desktop",
@@ -24,11 +28,16 @@
     },
     "files": [
       "desktop/**/*",
+      "scripts/**/*",
       "public/**/*",
       "build/**/*",
+      "!build/.native/**/*",
       "server.js",
       "dj-analyzer.js",
       "package.json",
+      "LICENSE",
+      "NOTICE.md",
+      "PORTING.md",
       "!public/index.*.html",
       "public/index.html"
     ],
@@ -61,19 +70,65 @@
       "include": "build/installer.nsh",
       "artifactName": "Mineradio-${version}-Setup.${ext}"
     },
+    "mac": {
+      "category": "public.app-category.music",
+      "icon": "build/icon.icns",
+      "minimumSystemVersion": "12.0",
+      "artifactName": "Mineradio-${version}-macOS-${arch}.${ext}",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "extendInfo": {
+        "NSCameraUsageDescription": "Mineradio 使用摄像头实现可选的手势粒子控制。",
+        "NSAppleMusicUsageDescription": "Mineradio 使用系统 Apple Music 播放你选择的音乐。",
+        "NSAppleEventsUsageDescription": "Mineradio 控制系统 Music.app 的播放、暂停、进度和音量。"
+      }
+    },
+    "dmg": {
+      "title": "Mineradio ${version}",
+      "icon": "build/icon.icns",
+      "backgroundColor": "#08090b",
+      "window": {
+        "width": 540,
+        "height": 380
+      },
+      "contents": [
+        {
+          "x": 145,
+          "y": 190
+        },
+        {
+          "x": 395,
+          "y": 190,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ]
+    },
     "publish": [
       {
         "provider": "github",
-        "owner": "XxHuberrr",
-        "repo": "Mineradio"
+        "owner": "Gingaoyuzhan",
+        "repo": "Mineradio-macOS"
       }
     ]
   },
   "mineradio": {
     "update": {
       "provider": "github",
-      "owner": "XxHuberrr",
-      "repo": "Mineradio",
+      "owner": "Gingaoyuzhan",
+      "repo": "Mineradio-macOS",
       "preview": true,
       "preferMirrors": true,
       "mirrors": [

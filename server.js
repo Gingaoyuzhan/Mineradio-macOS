@@ -62,7 +62,9 @@ const QQ_COOKIE_FILE = process.env.QQ_COOKIE_FILE || path.join(__dirname, '.qq-c
 const UPDATE_WORK_DIR = process.env.MINERADIO_UPDATE_DIR || path.join(__dirname, 'updates');
 const UPDATE_DOWNLOAD_DIR = process.env.MINERADIO_UPDATE_DOWNLOAD_DIR || path.join(UPDATE_WORK_DIR, 'downloads');
 const UPDATE_PATCH_BACKUP_DIR = process.env.MINERADIO_PATCH_BACKUP_DIR || path.join(UPDATE_WORK_DIR, 'backups', 'patches');
-const BEATMAP_CACHE_DIR = process.env.MINERADIO_BEAT_CACHE_DIR || 'D:\\MineradioCache\\beatmaps';
+const APP_PLATFORM = process.env.MINERADIO_PLATFORM || process.platform;
+const BEATMAP_CACHE_DIR = process.env.MINERADIO_BEAT_CACHE_DIR
+  || (APP_PLATFORM === 'win32' ? 'D:\\MineradioCache\\beatmaps' : path.join(__dirname, 'cache', 'beatmaps'));
 const APP_PACKAGE = readPackageInfo();
 const APP_VERSION = process.env.MINERADIO_VERSION || APP_PACKAGE.version || '0.9.11';
 const UPDATE_CONFIG = readUpdateConfig(APP_PACKAGE);
@@ -364,9 +366,14 @@ function extractReleaseNotes(body) {
 }
 function pickReleaseAsset(assets) {
   const list = Array.isArray(assets) ? assets : [];
-  const preferred = list.find(a => /\.(exe|msi)$/i.test(a && a.name || ''))
-    || list.find(a => /\.(zip|7z)$/i.test(a && a.name || ''))
-    || list[0];
+  const preferred = APP_PLATFORM === 'darwin'
+    ? list.find(a => /\.(dmg|pkg)$/i.test(a && a.name || ''))
+      || list.find(a => /\.zip$/i.test(a && a.name || ''))
+    : APP_PLATFORM === 'win32'
+      ? list.find(a => /\.(exe|msi)$/i.test(a && a.name || ''))
+        || list.find(a => /\.(zip|7z)$/i.test(a && a.name || ''))
+      : list.find(a => /\.(appimage|deb|rpm)$/i.test(a && a.name || ''))
+        || list.find(a => /\.(zip|tar\.gz)$/i.test(a && a.name || ''));
   if (!preferred) return null;
   const digest = assetDigestInfo(preferred);
   const candidates = uniqueDownloadCandidates(preferred.browser_download_url || '');
@@ -508,7 +515,9 @@ function beatCacheRootInfo() {
   const dir = path.resolve(BEATMAP_CACHE_DIR);
   const root = path.parse(dir).root;
   const drive = root ? root.replace(/[\\\/]+$/, '').toUpperCase() : '';
-  const allowed = !!root && !/^C:$/i.test(drive);
+  const allowed = APP_PLATFORM === 'win32'
+    ? !!root && !/^C:$/i.test(drive)
+    : !!root;
   const available = allowed && fs.existsSync(root);
   return { dir, root, drive, allowed, available };
 }
@@ -667,7 +676,10 @@ function githubReleaseDownloadUrl(version, fileName) {
 }
 function parseLatestYmlUpdateInfo(text, reason) {
   const latestVersion = normalizeVersion(yamlScalar(text, 'version') || APP_VERSION) || APP_VERSION;
-  const assetPath = yamlScalar(text, 'path') || yamlScalar(text, 'url') || `Mineradio-${latestVersion}-Setup.exe`;
+  const defaultAssetName = APP_PLATFORM === 'darwin'
+    ? `Mineradio-${latestVersion}-macOS-universal.dmg`
+    : `Mineradio-${latestVersion}-Setup.exe`;
+  const assetPath = yamlScalar(text, 'path') || yamlScalar(text, 'url') || defaultAssetName;
   const sha512 = normalizeDigest(yamlScalar(text, 'sha512'), 'sha512');
   const size = Number(yamlScalar(text, 'size') || 0) || 0;
   const releaseDate = yamlScalar(text, 'releaseDate');
@@ -707,7 +719,8 @@ function parseLatestYmlUpdateInfo(text, reason) {
 }
 async function fetchLatestYmlUpdateInfo(reason) {
   if (!UPDATE_CONFIG.configured || UPDATE_CONFIG.provider !== 'github') throw updateError('UPDATE_REPOSITORY_NOT_CONFIGURED');
-  const latestYmlUrl = `https://github.com/${encodeURIComponent(UPDATE_CONFIG.owner)}/${encodeURIComponent(UPDATE_CONFIG.repo)}/releases/latest/download/latest.yml`;
+  const latestYmlName = APP_PLATFORM === 'darwin' ? 'latest-mac.yml' : 'latest.yml';
+  const latestYmlUrl = `https://github.com/${encodeURIComponent(UPDATE_CONFIG.owner)}/${encodeURIComponent(UPDATE_CONFIG.repo)}/releases/latest/download/${latestYmlName}`;
   const candidates = uniqueDownloadCandidates(latestYmlUrl);
   const result = await fetchTextFromCandidates(candidates, 6500);
   return parseLatestYmlUpdateInfo(result.text, reason);
@@ -733,7 +746,7 @@ async function fetchLatestUpdateInfo() {
     const data = await resp.json();
     const latestVersion = normalizeVersion(data.tag_name || data.name || APP_VERSION) || APP_VERSION;
     const asset = pickReleaseAsset(data.assets);
-    const patch = pickPatchAsset(data.assets, APP_VERSION, latestVersion);
+    const patch = APP_PLATFORM === 'win32' ? pickPatchAsset(data.assets, APP_VERSION, latestVersion) : null;
     const notes = extractReleaseNotes(data.body).length ? extractReleaseNotes(data.body) : UPDATE_FALLBACK_NOTES;
     return {
       configured: true,
@@ -764,13 +777,16 @@ async function fetchLatestUpdateInfo() {
   }
 }
 function safeUpdateFileName(name, version) {
-  const raw = String(name || '').trim() || `Mineradio-${version || APP_VERSION}.exe`;
+  const defaultName = APP_PLATFORM === 'darwin'
+    ? `Mineradio-${version || APP_VERSION}-macOS.dmg`
+    : `Mineradio-${version || APP_VERSION}.exe`;
+  const raw = String(name || '').trim() || defaultName;
   const cleaned = raw
     .replace(/[<>:"/\\|?*\x00-\x1F]/g, '-')
     .replace(/\s+/g, ' ')
     .trim()
     .slice(0, 160);
-  return cleaned || `Mineradio-${version || APP_VERSION}.exe`;
+  return cleaned || defaultName;
 }
 function publicUpdateJob(job) {
   if (!job) return { ok: false, error: 'UPDATE_JOB_NOT_FOUND' };
@@ -1664,6 +1680,45 @@ async function handleSearch(keywords, limit) {
   }
 
   return mapped;
+}
+
+async function handleAppleSearch(keywords, limit, storefront) {
+  const term = String(keywords || '').trim();
+  if (!term) return [];
+  const country = /^[a-z]{2}$/i.test(String(storefront || 'cn')) ? String(storefront).toUpperCase() : 'CN';
+  const count = Math.max(1, Math.min(24, Number(limit) || 18));
+  const endpoint = new URL('https://itunes.apple.com/search');
+  endpoint.searchParams.set('term', term);
+  endpoint.searchParams.set('entity', 'song');
+  endpoint.searchParams.set('media', 'music');
+  endpoint.searchParams.set('country', country);
+  endpoint.searchParams.set('limit', String(count));
+  const response = await fetchWithTimeout(endpoint.toString(), {
+    headers: {
+      'User-Agent': `Mineradio/${APP_VERSION}`,
+      'Accept': 'application/json',
+    },
+  }, 12000);
+  if (!response.ok) throw new Error(`Apple search HTTP ${response.status}`);
+  const data = await response.json();
+  return (Array.isArray(data.results) ? data.results : []).map(item => ({
+    provider: 'apple',
+    source: 'apple',
+    type: 'apple',
+    id: String(item.trackId || ''),
+    appleMusicId: String(item.trackId || ''),
+    name: item.trackName || '',
+    artist: item.artistName || '',
+    artistId: item.artistId || '',
+    album: item.collectionName || '',
+    albumId: item.collectionId || '',
+    cover: String(item.artworkUrl100 || '').replace(/\/100x100bb\./i, '/600x600bb.'),
+    duration: Number(item.trackTimeMillis) || 0,
+    previewUrl: item.previewUrl || '',
+    url: item.trackViewUrl || item.collectionViewUrl || '',
+    playable: !!item.previewUrl,
+    streamable: item.isStreamable !== false,
+  })).filter(song => song.id && song.name);
 }
 
 async function handleDiscoverHome() {
@@ -3432,6 +3487,20 @@ const server = http.createServer(async (req, res) => {
     } catch (err) {
       console.error('[QQSearch]', err);
       sendJSON(res, { provider: 'qq', error: err.message, songs: [] }, 500);
+    }
+    return;
+  }
+
+  if (pn === '/api/apple/search') {
+    try {
+      const kw = url.searchParams.get('keywords') || '';
+      const limit = Math.max(1, Math.min(24, parseInt(url.searchParams.get('limit') || '18', 10) || 18));
+      const storefront = url.searchParams.get('storefront') || 'cn';
+      const songs = await handleAppleSearch(kw, limit, storefront);
+      sendJSON(res, { provider: 'apple', storefront, songs });
+    } catch (err) {
+      console.error('[AppleSearch]', err);
+      sendJSON(res, { provider: 'apple', error: err.message, songs: [] }, 500);
     }
     return;
   }

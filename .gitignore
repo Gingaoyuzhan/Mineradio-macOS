@@ -8,6 +8,8 @@ out/
 release/
 releases/
 win-unpacked/
+build/.native/
+build/apple-music-bridge
 *.exe
 *.msi
 *.blockmap

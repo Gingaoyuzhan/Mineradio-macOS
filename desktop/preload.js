@@ -2,6 +2,11 @@ const { contextBridge, ipcRenderer } = require('electron');
 
 contextBridge.exposeInMainWorld('desktopWindow', {
   isDesktop: true,
+  platform: process.platform,
+  capabilities: {
+    wallpaperMode: process.platform === 'win32',
+    desktopLyricsGlobalMiddleClick: process.platform === 'win32',
+  },
   minimize: () => ipcRenderer.invoke('desktop-window-minimize'),
   toggleMaximize: () => ipcRenderer.invoke('desktop-window-toggle-maximize'),
   toggleFullscreen: () => ipcRenderer.invoke('desktop-window-toggle-fullscreen'),
@@ -12,6 +17,15 @@ contextBridge.exposeInMainWorld('desktopWindow', {
   clearNeteaseMusicLogin: () => ipcRenderer.invoke('netease-music-clear-login'),
   openQQMusicLogin: () => ipcRenderer.invoke('qq-music-open-login'),
   clearQQMusicLogin: () => ipcRenderer.invoke('qq-music-clear-login'),
+  openAppleMusicApp: () => ipcRenderer.invoke('apple-music-open-app'),
+  getAppleMusicStatus: () => ipcRenderer.invoke('apple-music-system-status'),
+  getAppleMusicPlaybackStatus: () => ipcRenderer.invoke('apple-music-playback-status'),
+  getAppleMusicLibraryPlaylists: () => ipcRenderer.invoke('apple-music-library-playlists'),
+  getAppleMusicLibraryPlaylistTracks: (payload) => ipcRenderer.invoke('apple-music-library-playlist-tracks', payload || {}),
+  requestAppleMusicAccessibility: () => ipcRenderer.invoke('apple-music-request-accessibility'),
+  playAppleMusicTrack: (payload) => ipcRenderer.invoke('apple-music-play-track', payload || {}),
+  playAppleMusicLibraryTrack: (payload) => ipcRenderer.invoke('apple-music-play-library-track', payload || {}),
+  controlAppleMusic: (payload) => ipcRenderer.invoke('apple-music-control', payload || {}),
   openUpdateInstaller: (filePath) => ipcRenderer.invoke('mineradio-open-update-installer', filePath),
   restartApp: () => ipcRenderer.invoke('mineradio-restart-app'),
   configureGlobalHotkeys: (bindings) => ipcRenderer.invoke('mineradio-hotkeys-configure-global', bindings || []),
@@ -48,5 +62,6 @@ contextBridge.exposeInMainWorld('desktopWindow', {
 
 window.addEventListener('DOMContentLoaded', () => {
   document.documentElement.classList.add('desktop-shell-root');
+  document.documentElement.classList.add(`platform-${process.platform}`);
   document.body.classList.add('desktop-shell');
 });

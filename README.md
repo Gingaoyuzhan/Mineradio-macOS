@@ -2,7 +2,31 @@
 
 ![Mineradio 暗场启动页](./docs/assets/readme/cinema-beat-smoke.png)
 
-Mineradio 是一款 Windows 桌面沉浸式音乐播放器，把天气电台、搜索播放、歌词舞台、粒子视觉和 3D 歌单架组合成一个更接近现场感的私人音乐空间。
+Mineradio 是一款桌面沉浸式音乐播放器，把天气电台、搜索播放、歌词舞台、粒子视觉和 3D 歌单架组合成一个更接近现场感的私人音乐空间。上游正式版支持 Windows；本工作区同时包含 macOS 移植构建。
+
+## macOS 移植版
+
+```bash
+npm ci
+npm start
+npm run build:mac
+```
+
+`npm run build:mac` 生成 Apple Silicon 与 Intel 通用的 `.dmg` 和 `.zip`，产物位于 `dist/`。移植范围和 GPL 修改声明见 [PORTING.md](./PORTING.md)。
+
+### Apple Music
+
+macOS 移植版增加了 Apple Music 搜索与完整播放入口，底层复用系统 Music.app 已登录的 Apple Music 订阅：
+
+1. 启动 Mineradio，点击搜索栏的 `AM` 搜索 Apple 曲库。
+2. 首次点播时，按提示允许一次 macOS“辅助功能”权限。
+3. 之后直接在 Mineradio 内点歌、播放、暂停、拖动进度和调节音量，无需再次登录 Apple ID。
+
+连接成功后，首页会读取系统 Music.app 的个人歌单，并提供基于音乐库和 Mineradio 本地播放记录生成的每日精选、推荐歌曲、继续听、听歌画像和更多歌曲。左侧歌单面板与 3D 歌单架也可以展开 Apple Music 歌单并直接播放完整曲目。这些推荐来自本机音乐库与播放历史，不冒充 Apple 官方“为你推荐”接口。
+
+Apple Music 的受保护音频仍由系统 Music.app 解密和输出，Mineradio 只负责搜索、点播与播放器控制，不读取账号密码，也不提取、代理或缓存 DRM 音频。系统 Music.app 必须已经登录并具备有效的 Apple Music 订阅。
+
+公开 Release 默认是未公证构建。首次打开若被 macOS 拦截，请在 Finder 中右键应用选择“打开”。
 
 ## 立即下载 Windows 安装包
 
@@ -54,6 +78,7 @@ Mineradio 是一款 Windows 桌面沉浸式音乐播放器，把天气电台、�
 - 右键唤起 3D 歌单架，支持歌单队列浏览
 - 网易云音乐账号、搜索、歌单、播客等体验接入
 - QQ 音乐搜索、登录态与音源补充接入
+- Apple Music 曲库搜索、系统个人歌单、首页推荐与 Music.app 完整播放控制（macOS 移植版）
 - GitHub Releases 更新检测与下载入口
 - 首次启动内置「默认测试」视觉用户存档，软件内默认视觉参数与该存档一致
 

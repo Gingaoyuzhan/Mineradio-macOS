@@ -21,7 +21,7 @@ try {
 html,body{font-family:var(--font-sans);background:#000;color:#fff;overflow:hidden;height:100vh;width:100vw;user-select:none;-webkit-font-smoothing:antialiased}
 body.cursor-hidden,body.cursor-hidden *{cursor:none!important}
 html.desktop-shell-root,html.desktop-shell-root body{background:transparent}
-:root{--font-sans:"Noto Sans SC","PingFang SC","HarmonyOS Sans SC","Alibaba PuHuiTi","Inter",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;--font-mono:"JetBrains Mono","Geist Mono","SF Mono",ui-monospace,monospace;--fc-bg:#08090B;--fc-paper:#0E1014;--fc-ink:#E8ECEF;--fc-ink-2:#D2D7DC;--fc-muted:#8A9099;--fc-hair:#1A1D22;--fc-hair-2:#262A31;--fc-accent:#00F5D4;--fc-accent-hov:#00E0BE;--fc-accent-rgb:0,245,212;--fc-blue:#2442ff;--fc-warm:#f8f4ee;--chill-ink:#030608;--chill-deep:#061116;--chill-cyan:#8fe9ff;--chill-blue:#73a7ff;--chill-mint:#9cffdf;--chill-soft:rgba(214,248,255,.9);--champagne:#f4d28a;--champagne-deep:#9a6f2c;--home-accent:#00f5d4;--home-accent-rgb:0,245,212;--visual-tint:#9db8cf;--source-netease:#d95b67;--source-qq:#00F5D4;--source-local:#9db8cf}
+:root{--font-sans:"Noto Sans SC","PingFang SC","HarmonyOS Sans SC","Alibaba PuHuiTi","Inter",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;--font-mono:"JetBrains Mono","Geist Mono","SF Mono",ui-monospace,monospace;--fc-bg:#08090B;--fc-paper:#0E1014;--fc-ink:#E8ECEF;--fc-ink-2:#D2D7DC;--fc-muted:#8A9099;--fc-hair:#1A1D22;--fc-hair-2:#262A31;--fc-accent:#00F5D4;--fc-accent-hov:#00E0BE;--fc-accent-rgb:0,245,212;--fc-blue:#2442ff;--fc-warm:#f8f4ee;--chill-ink:#030608;--chill-deep:#061116;--chill-cyan:#8fe9ff;--chill-blue:#73a7ff;--chill-mint:#9cffdf;--chill-soft:rgba(214,248,255,.9);--champagne:#f4d28a;--champagne-deep:#9a6f2c;--home-accent:#00f5d4;--home-accent-rgb:0,245,212;--visual-tint:#9db8cf;--source-netease:#d95b67;--source-qq:#00F5D4;--source-apple:#fa586a;--source-local:#9db8cf}
 :root{--glass-bg:linear-gradient(112deg,rgba(72,74,76,.62),rgba(24,27,30,.70) 48%,rgba(8,12,14,.74));--glass-bg-focus:linear-gradient(112deg,rgba(88,91,92,.68),rgba(28,32,35,.76) 50%,rgba(8,13,15,.82));--glass-border:rgba(0,245,212,.30);--glass-border-soft:rgba(255,255,255,.095);--glass-shadow:0 22px 64px rgba(0,0,0,.30),0 0 34px rgba(0,245,212,.052),inset 0 1px 0 rgba(255,255,255,.16),inset 0 -24px 58px rgba(0,0,0,.16);--glass-shadow-focus:0 24px 72px rgba(0,0,0,.34),0 0 0 1px rgba(0,245,212,.13),0 0 42px rgba(0,245,212,.075),inset 0 1px 0 rgba(255,255,255,.20)}
 :root{--saved-panel-glass-bg:rgba(0,0,0,.10);--saved-panel-glass-filter:blur(12px) saturate(1.8) brightness(1.16);--saved-panel-glass-svg-filter:url(#mineradio-control-glass-filter) saturate(1);--saved-panel-glass-shadow:inset 0 0 2px 1px rgba(255,255,255,.35),inset 0 0 10px 4px rgba(255,255,255,.15),0 4px 16px rgba(17,17,26,.05),0 8px 24px rgba(17,17,26,.05),0 16px 56px rgba(17,17,26,.05),inset 0 4px 16px rgba(17,17,26,.05),inset 0 8px 24px rgba(17,17,26,.05),inset 0 16px 56px rgba(17,17,26,.05);--saved-panel-glass-radius:50px;--saved-button-glass-bg:rgba(0,0,0,.10);--saved-button-glass-filter:blur(12px) saturate(1.8) brightness(1.16);--saved-button-glass-svg-filter:url(#mineradio-control-glass-filter) saturate(1);--saved-button-glass-shadow:inset 0 0 2px 1px rgba(255,255,255,.34),inset 0 0 10px 4px rgba(255,255,255,.13),0 10px 30px rgba(0,0,0,.18);--saved-button-glass-hover-bg:rgba(255,255,255,.055);--saved-button-glass-hover-shadow:inset 0 0 2px 1px rgba(255,255,255,.42),inset 0 0 12px 5px rgba(255,255,255,.17),0 12px 34px rgba(0,0,0,.22),0 0 18px rgba(255,255,255,.06)}
 :root{--home-icon-color:#f4d28a;--home-icon-rgb:244,210,138;--visual-icon-color:#7fd8ff;--visual-icon-rgb:127,216,255}
@@ -196,8 +196,10 @@ body.empty-home-active.diy-mode #search-area:not(.has-results) #search-mode-tabs
 .tag-source{display:inline-flex;align-items:center;height:16px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.045);font-size:8.5px;font-weight:800;letter-spacing:.55px;line-height:1;flex-shrink:0}
 .tag-source.netease{color:#ffd8dd;border-color:rgba(217,91,103,.30);background:rgba(217,91,103,.075)}
 .tag-source.qq{color:#f0ffc8;border-color:rgba(191,214,107,.30);background:rgba(191,214,107,.075)}
+.tag-source.apple{color:#ffdbe0;border-color:rgba(250,88,106,.34);background:rgba(250,88,106,.09)}
 .search-result.qq-source:hover{background:rgba(191,214,107,.052)}
 .search-result.netease-source:hover{background:rgba(217,91,103,.045)}
+.search-result.apple-source:hover{background:rgba(250,88,106,.058)}
 .podcast-result-head{display:flex;align-items:center;gap:10px;padding:11px 13px 9px;border-bottom:1px solid rgba(255,255,255,.04);background:rgba(255,255,255,.025)}
 .podcast-result-head img{width:40px;height:40px;border-radius:7px;object-fit:cover;background:rgba(255,255,255,.05);flex-shrink:0}
 .podcast-back-btn{width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,.10);background:rgba(255,255,255,.045);color:rgba(255,255,255,.66);cursor:pointer;font-family:inherit;font-size:18px;line-height:1;display:flex;align-items:center;justify-content:center;transition:all .2s}
@@ -802,18 +804,22 @@ body.login-guide-active #login-guide-canvas{opacity:1}
 .login-platform-tabs button.active,.user-platform-tabs button.active{color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 10px 26px rgba(0,0,0,.20)}
 .login-platform-tabs button.netease.active,.user-platform-tabs button.netease.active{background:rgba(217,91,103,.16);color:#ffd7dc}
 .login-platform-tabs button.qq.active,.user-platform-tabs button.qq.active{background:rgba(191,214,107,.16);color:#f3ffd1}
+.login-platform-tabs button.apple.active{background:rgba(250,88,106,.16);color:#ffdbe0}
 .user-platform-tabs button.both.active{background:rgba(244,210,138,.14);color:#fff0bf}
 .qr-shell{position:relative;width:200px;height:200px;margin:0 auto 16px;border-radius:16px}
 #qr-img{width:200px;height:200px;background:#fff;border-radius:14px;margin:0 auto 16px;display:block;padding:10px;box-shadow:0 16px 42px rgba(0,0,0,.32),0 0 0 1px rgba(244,210,138,.18)}
 .qr-shell #qr-img{margin:0}
 .qr-shell.web-login-preview{display:flex;align-items:center;justify-content:center;padding:14px;background:radial-gradient(circle at 50% 42%,rgba(191,214,107,.22),transparent 46%),rgba(255,255,255,.035);border:1px solid rgba(191,214,107,.26);box-shadow:0 16px 42px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.08)}
 .qr-shell.web-login-preview.netease-preview{background:radial-gradient(circle at 50% 42%,rgba(217,91,103,.22),transparent 46%),rgba(255,255,255,.035);border-color:rgba(217,91,103,.28)}
+.qr-shell.web-login-preview.apple-preview{background:radial-gradient(circle at 50% 42%,rgba(250,88,106,.24),transparent 46%),rgba(255,255,255,.035);border-color:rgba(250,88,106,.30)}
 .qr-shell.web-login-preview #qr-img{display:none}
 .qq-login-mark{display:none;width:100%;height:100%;border-radius:12px;border:1px solid rgba(191,214,107,.30);align-items:center;justify-content:center;flex-direction:column;gap:8px;color:rgba(243,255,209,.88);background:linear-gradient(135deg,rgba(191,214,107,.10),rgba(157,184,207,.05));cursor:pointer;font-family:inherit;outline:none;transition:transform .22s,border-color .22s,background .22s,box-shadow .22s}
 .qr-shell.web-login-preview .qq-login-mark{display:flex}
 .qq-login-mark:hover{transform:translateY(-1px);border-color:rgba(191,214,107,.54);background:linear-gradient(135deg,rgba(191,214,107,.16),rgba(157,184,207,.08));box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 16px 38px rgba(0,0,0,.22)}
 .qr-shell.netease-preview .qq-login-mark{border-color:rgba(217,91,103,.34);color:#ffd7dc;background:linear-gradient(135deg,rgba(217,91,103,.10),rgba(244,210,138,.05))}
 .qr-shell.netease-preview .qq-login-mark:hover{border-color:rgba(217,91,103,.58);background:linear-gradient(135deg,rgba(217,91,103,.16),rgba(244,210,138,.08))}
+.qr-shell.apple-preview .qq-login-mark{border-color:rgba(250,88,106,.38);color:#ffdbe0;background:linear-gradient(135deg,rgba(250,88,106,.13),rgba(255,255,255,.04))}
+.qr-shell.apple-preview .qq-login-mark:hover{border-color:rgba(250,88,106,.62);background:linear-gradient(135deg,rgba(250,88,106,.21),rgba(255,255,255,.07))}
 .qq-login-mark:disabled{opacity:.66;cursor:wait;transform:none}
 .qq-login-mark b{font-size:22px;letter-spacing:.08em}
 .qq-login-mark span{font-size:10.5px;color:rgba(255,255,255,.46);letter-spacing:.5px}
@@ -835,7 +841,20 @@ body.login-guide-active #login-guide-canvas{opacity:1}
 .account-provider-chip.qq{border-color:rgba(191,214,107,.26);color:#f3ffd1;background:rgba(191,214,107,.08)}
 .account-modal-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
 .account-modal-actions .modal-btn{padding:8px 10px}
+.account-modal-actions .apple-action{grid-column:1/-1;border-color:rgba(250,88,106,.28);color:#ffdbe0}
 .account-hint{margin-top:10px;font-size:11px;line-height:1.45;color:rgba(255,255,255,.38)}
+.apple-music-modal{width:min(520px,92vw);max-width:min(520px,92vw);text-align:left}
+.apple-music-modal h2{text-align:center}
+.apple-music-fields{display:grid;gap:12px}
+.apple-music-field{display:grid;gap:7px}
+.apple-music-field span{font-size:10.5px;color:rgba(255,255,255,.48);letter-spacing:.55px}
+.apple-music-input{width:100%;border:1px solid rgba(255,255,255,.09);border-radius:10px;background:rgba(0,0,0,.22);color:rgba(255,255,255,.86);padding:10px 11px;font-family:var(--font-mono);font-size:11px;line-height:1.45;outline:none}
+textarea.apple-music-input{height:94px;resize:vertical}
+.apple-music-input:focus{border-color:rgba(250,88,106,.44);box-shadow:0 0 0 1px rgba(250,88,106,.11)}
+.apple-music-note{margin:12px 0 0;font-size:10.5px;line-height:1.55;color:rgba(255,255,255,.38)}
+.apple-music-status{min-height:18px;margin-top:12px;text-align:center;font-size:11px;color:rgba(255,255,255,.50)}
+.apple-music-status.good{color:#83e5ae}
+.apple-music-status.fail{color:#ff8f9c}
 .modal .btn-row{display:flex;gap:10px;justify-content:center;margin-top:16px}
 .dual-login-modal .btn-row{flex-wrap:wrap}
 .modal-btn{padding:8px 20px;font-size:12.5px;border-radius:8px;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.05);color:#fff;cursor:pointer;letter-spacing:.5px;transition:all .2s;font-family:inherit}
@@ -1910,6 +1929,7 @@ html.control-glass-svg-ok #visual-guide-btn:hover{
       <button id="search-mode-song" class="active" type="button" onclick="setSearchMode('song')" aria-selected="true">All</button>
       <button id="search-mode-netease" type="button" onclick="setSearchMode('netease')" aria-selected="false">NE</button>
       <button id="search-mode-qq" type="button" onclick="setSearchMode('qq')" aria-selected="false">QQ</button>
+      <button id="search-mode-apple" type="button" onclick="setSearchMode('apple')" aria-selected="false" title="Apple Music">AM</button>
       <button id="search-mode-podcast" type="button" onclick="setSearchMode('podcast')" aria-selected="false">Podcast</button>
     </div>
     <div id="search-results"></div>
@@ -2468,6 +2488,7 @@ html.control-glass-svg-ok #visual-guide-btn:hover{
     <div class="login-platform-tabs" id="login-platform-tabs">
       <button id="login-provider-netease" class="netease active" type="button" onclick="setLoginProvider('netease')">网易云</button>
       <button id="login-provider-qq" class="qq" type="button" onclick="setLoginProvider('qq')">QQ 音乐</button>
+      <button id="login-provider-apple" class="apple" type="button" onclick="setLoginProvider('apple')">Apple Music</button>
     </div>
     <div class="login-intro">
       <div class="login-intro-kicker">Mineradio</div>
@@ -2514,11 +2535,33 @@ html.control-glass-svg-ok #visual-guide-btn:hover{
     <div class="account-modal-actions">
       <button id="account-add-netease" class="modal-btn" onclick="openProviderLogin('netease')">补登网易云</button>
       <button id="account-add-qq" class="modal-btn" onclick="openProviderLogin('qq')">补登 QQ 音乐</button>
+      <button class="modal-btn apple-action" type="button" onclick="closeUserModal();openAppleMusicModal()">Apple Music 设置</button>
     </div>
     <div id="account-hint" class="account-hint">QQ 音乐真实登录暂未接入，当前先预览双平台账号交互。</div>
     <div class="btn-row">
       <button class="modal-btn" onclick="closeUserModal()">关闭</button>
       <button id="account-logout-btn" class="modal-btn primary" onclick="logoutActiveAccount()">退出当前平台</button>
+    </div>
+  </div>
+</div>
+
+<!-- Apple Music 设置 -->
+<div id="apple-music-modal" class="modal-mask">
+  <div class="modal apple-music-modal">
+    <h2>Apple Music</h2>
+    <div class="desc">Mineradio 直接复用系统 Music.app 已登录的 Apple Music 订阅，在当前界面控制完整歌曲播放、暂停、进度和音量。</div>
+    <div class="apple-music-fields">
+      <label class="apple-music-field">
+        <span>STOREFRONT</span>
+        <input id="apple-music-storefront-input" class="apple-music-input" type="text" maxlength="2" value="cn" spellcheck="false" autocomplete="off">
+      </label>
+    </div>
+    <div class="apple-music-note">首次点播需要允许一次 macOS“辅助功能”权限。无需再次登录 Apple ID，也不读取或保存你的账号密码。</div>
+    <div id="apple-music-status" class="apple-music-status"></div>
+    <div class="btn-row">
+      <button class="modal-btn" type="button" onclick="openAppleMusicLogin()">检测会话</button>
+      <button class="modal-btn" type="button" onclick="closeAppleMusicModal()">关闭</button>
+      <button class="modal-btn primary" type="button" onclick="saveAndConnectAppleMusic()">保存并启用</button>
     </div>
   </div>
 </div>
@@ -2674,7 +2717,7 @@ html.control-glass-svg-ok #visual-guide-btn:hover{
 // ============================================================
 //  Global State
 // ============================================================
-var audio = null, audioCtx = null, source = null, analyser = null, beatAnalyser = null, gainNode = null, audioReady = false;
+var audio = null, htmlAudioElement = null, audioCtx = null, source = null, analyser = null, beatAnalyser = null, gainNode = null, audioReady = false;
 var uiSfxCtx = null, lastShelfSelectSfxAt = 0;
 var FFT_SIZE = 2048;
 var frequencyData = new Uint8Array(FFT_SIZE / 2);
@@ -2710,7 +2753,7 @@ var audioFadeTimer = null, audioElementFadeFrame = 0, audioFadeSerial = 0;
 var AUDIO_FADE_IN_MS = 460;
 var AUDIO_FADE_OUT_MS = 420;
 var AUDIO_SILENCE_GAIN = 0.0001;
-var userPlaylists = [], qqPlaylists = [], myPodcastCollections = [], myPodcastItems = {}, playlistCoverCache = {};
+var userPlaylists = [], qqPlaylists = [], appleMusicPlaylists = [], myPodcastCollections = [], myPodcastItems = {}, playlistCoverCache = {};
 var CUSTOM_COVER_STORE_KEY = 'mineradio-custom-covers';
 var CUSTOM_LYRIC_STORE_KEY = 'mineradio-custom-lyrics-v1';
 var CUSTOM_LYRIC_PREF_STORE_KEY = 'mineradio-custom-lyric-prefs-v1';
@@ -2728,15 +2771,19 @@ var HOTKEY_SETTINGS_STORE_KEY = 'mineradio-hotkey-settings-v1';
 var VISUAL_GUIDE_SEEN_STORE_KEY = 'mineradio-visual-guide-seen-v2';
 var LOCAL_BEATMAP_STORE_KEY = 'mineradio-local-beatmaps-v1';
 var LOCAL_BEAT_PREF_STORE_KEY = 'mineradio-local-beatmap-prefs-v1';
+var APPLE_MUSIC_SETTINGS_STORE_KEY = 'mineradio-apple-music-v1';
+var appleMusicAudioAdapter = null;
 var LOCAL_BEAT_COMBOS = ['', 'downbeat', 'push', 'drop', 'rebound', 'accent'];
+var IS_MAC_DESKTOP = !!(window.desktopWindow && window.desktopWindow.platform === 'darwin');
+var DEFAULT_GLOBAL_HOTKEY_PREFIX = IS_MAC_DESKTOP ? 'Meta+Alt+' : 'Ctrl+Alt+';
 var HOTKEY_ACTIONS = [
-  { key:'togglePlay', label:'播放 / 暂停', category:'播放', local:'Space', global:'Ctrl+Alt+Space' },
-  { key:'prevTrack', label:'上一首', category:'播放', local:'ArrowLeft', global:'Ctrl+Alt+ArrowLeft' },
-  { key:'nextTrack', label:'下一首', category:'播放', local:'ArrowRight', global:'Ctrl+Alt+ArrowRight' },
-  { key:'volumeUp', label:'音量增加', category:'音量', local:'ArrowUp', global:'Ctrl+Alt+ArrowUp' },
-  { key:'volumeDown', label:'音量降低', category:'音量', local:'ArrowDown', global:'Ctrl+Alt+ArrowDown' },
-  { key:'toggleFullscreen', label:'全屏', category:'窗口', local:'KeyF', global:'Ctrl+Alt+KeyF' },
-  { key:'toggleDesktopLyrics', label:'桌面歌词', category:'歌词', local:'Alt+KeyL', global:'Ctrl+Alt+KeyL' }
+  { key:'togglePlay', label:'播放 / 暂停', category:'播放', local:'Space', global:DEFAULT_GLOBAL_HOTKEY_PREFIX + 'Space' },
+  { key:'prevTrack', label:'上一首', category:'播放', local:'ArrowLeft', global:DEFAULT_GLOBAL_HOTKEY_PREFIX + 'ArrowLeft' },
+  { key:'nextTrack', label:'下一首', category:'播放', local:'ArrowRight', global:DEFAULT_GLOBAL_HOTKEY_PREFIX + 'ArrowRight' },
+  { key:'volumeUp', label:'音量增加', category:'音量', local:'ArrowUp', global:DEFAULT_GLOBAL_HOTKEY_PREFIX + 'ArrowUp' },
+  { key:'volumeDown', label:'音量降低', category:'音量', local:'ArrowDown', global:DEFAULT_GLOBAL_HOTKEY_PREFIX + 'ArrowDown' },
+  { key:'toggleFullscreen', label:'全屏', category:'窗口', local:'KeyF', global:DEFAULT_GLOBAL_HOTKEY_PREFIX + 'KeyF' },
+  { key:'toggleDesktopLyrics', label:'桌面歌词', category:'歌词', local:'Alt+KeyL', global:DEFAULT_GLOBAL_HOTKEY_PREFIX + 'KeyL' }
 ];
 var hotkeyCaptureState = null;
 var hotkeyGlobalStatus = {};
@@ -13017,13 +13064,13 @@ function makeShelfManager() {
   }
 
   function currentItems() {
-    if (hasAnyPlatformLogin() && (userPlaylists.length || myPodcastCollections.length)) {
+    if (hasHomeMusicSession() && (userPlaylists.length || myPodcastCollections.length)) {
       var source = activePlaylists();
       var items = source.map(function(pl){
-        var provider = pl.provider === 'qq' ? 'qq' : 'netease';
-        var sourceLabel = provider === 'qq' ? 'QQ' : 'NE';
+        var provider = normalizedPlaylistProvider(pl.provider);
+        var sourceLabel = provider === 'apple' ? 'AM' : (provider === 'qq' ? 'QQ' : 'NE');
         return { type:'playlist', title: pl.name, sub:sourceLabel + ' · ' + (pl.trackCount||0)+' 首 · 播放 '+compactCount(pl.playCount||0),
-          cover: pl.cover || '', tag: pl.subscribed ? '收藏歌单' : '我的歌单', playlistId: (provider === 'qq' ? 'qq:' : '') + pl.id, provider: provider };
+          cover: pl.cover || '', tag: pl.subscribed ? '收藏歌单' : '我的歌单', playlistId: playlistPanelProviderId(provider, pl.id), provider: provider };
       });
       if (shelfShowsPodcasts() && (shelfPane === 'mine' || shelfMergesCollections()) && myPodcastCollections.length) {
         myPodcastCollections.forEach(function(pc){
@@ -13536,7 +13583,7 @@ void main(){ vec4 t = texture2D(uDotTex, gl_PointCoord); if (t.a < 0.02) discard
   }
 
   function sig(items) {
-    if (hasAnyPlatformLogin() && (userPlaylists.length || myPodcastCollections.length)) {
+    if (hasHomeMusicSession() && (userPlaylists.length || myPodcastCollections.length)) {
       var source = activePlaylists();
       items = items || currentItems();
       var sampleItems = items.slice(0, 3).concat(items.slice(Math.max(3, items.length - 3)));
@@ -13599,12 +13646,12 @@ void main(){ vec4 t = texture2D(uDotTex, gl_PointCoord); if (t.a < 0.02) discard
     var atEnd = centerTarget >= allItems.length - 1 && direction > 0;
     var atStart = centerTarget <= 0 && direction < 0;
     if (!shelfMergesCollections()) {
-      if (hasAnyPlatformLogin() && userPlaylists.length && shelfPane === 'mine' && atEnd && panes.fav.length) {
+      if (hasHomeMusicSession() && userPlaylists.length && shelfPane === 'mine' && atEnd && panes.fav.length) {
         collectionReveal += Math.min(1.5, Math.abs(direction));
         if (collectionReveal >= 3) switchPane('fav');
         return;
       }
-      if (hasAnyPlatformLogin() && userPlaylists.length && shelfPane === 'fav' && atStart && panes.mine.length) {
+      if (hasHomeMusicSession() && userPlaylists.length && shelfPane === 'fav' && atStart && panes.mine.length) {
         collectionReveal += Math.min(1.5, Math.abs(direction));
         if (collectionReveal >= 3) switchPane('mine');
         return;
@@ -14410,15 +14457,21 @@ function makeContentListManager() {
       }
       var podcastCollectionKey = String(playlistId || '').indexOf('podcast:') === 0 ? String(playlistId).slice(8) : '';
       var qqPlaylistId = String(playlistId || '').indexOf('qq:') === 0 ? String(playlistId).slice(3) : '';
+      var applePlaylistId = String(playlistId || '').indexOf('apple:') === 0 ? String(playlistId).slice(6) : '';
       contentKind = podcastCollectionKey ? 'podcast' : 'playlist';
       // 拉取歌单/播客集合
       var r = null;
       try {
         r = podcastCollectionKey
           ? await apiJson('/api/podcast/my/items?key=' + encodeURIComponent(podcastCollectionKey) + '&limit=36')
-          : (qqPlaylistId
-            ? await apiJson('/api/qq/playlist/tracks?id=' + encodeURIComponent(qqPlaylistId))
-            : await apiJson('/api/playlist/tracks?id=' + encodeURIComponent(playlistId)));
+          : (applePlaylistId
+            ? { tracks: await fetchAppleMusicLibraryPlaylistTracks(
+                appleMusicPlaylists.find(function(item){ return String(item.id) === applePlaylistId; })
+                  || { id: applePlaylistId, name: title || 'Apple Music 歌单' }
+              ) }
+            : (qqPlaylistId
+              ? await apiJson('/api/qq/playlist/tracks?id=' + encodeURIComponent(qqPlaylistId))
+              : await apiJson('/api/playlist/tracks?id=' + encodeURIComponent(playlistId))));
       } catch (e) {
         if (!open || token !== requestToken) return;
         console.warn('[ShelfContentLoadApi]', playlistId, e);
@@ -15278,6 +15331,7 @@ function coverUrlWithSize(url, size) {
 function songCustomCoverKey(song) {
   if (!song) return '';
   if (song.customCoverKey) return String(song.customCoverKey);
+  if (isAppleMusicSong(song)) return 'apple:' + (song.appleMusicLibraryId || song.appleMusicId || song.id || (song.name + '|' + song.artist));
   if (song.provider === 'qq' || song.source === 'qq' || song.type === 'qq') return 'qq:' + (song.mid || song.songmid || song.id || (song.name + '|' + song.artist));
   if (song.localKey) return 'local:' + song.localKey;
   if (song.type === 'podcast' && song.programId) return 'podcast:' + song.programId;
@@ -15346,6 +15400,10 @@ function listenSongSnapshot(song) {
   return {
     key: queueItemKey(song),
     id: song.id || '',
+    appleMusicId: song.appleMusicId || '',
+    appleMusicLibraryId: song.appleMusicLibraryId || '',
+    appleMusicDatabaseId: Number(song.appleMusicDatabaseId) || 0,
+    appleMusicPlaylistId: song.appleMusicPlaylistId || '',
     mid: song.mid || song.songmid || '',
     mediaMid: song.mediaMid || song.media_mid || '',
     type: song.type || 'song',
@@ -15404,6 +15462,10 @@ function finalizeListenSession(completed) {
   var record = {
     key: session.key,
     id: snap.id || '',
+    appleMusicId: snap.appleMusicId || '',
+    appleMusicLibraryId: snap.appleMusicLibraryId || '',
+    appleMusicDatabaseId: Number(snap.appleMusicDatabaseId) || 0,
+    appleMusicPlaylistId: snap.appleMusicPlaylistId || '',
     mid: snap.mid || '',
     mediaMid: snap.mediaMid || '',
     type: snap.type || 'song',
@@ -15457,6 +15519,12 @@ function homeListenSummary() {
   var totalPlays = Object.keys(listenStatsState.songs || {}).reduce(function(sum, key){ return sum + ((listenStatsState.songs[key] && listenStatsState.songs[key].plays) || 0); }, 0);
   return { recent: recent, topSong: topSong, topArtist: topArtist, totalPlays: totalPlays };
 }
+function hasHomeMusicSession() {
+  return hasAnyPlatformLogin() || hasAppleMusicSession();
+}
+function shouldUseAppleMusicHome() {
+  return hasAppleMusicSession() && !hasAnyPlatformLogin();
+}
 function fallbackHomeTiles() {
   return [
     { kind: 'login', title: '登录同步歌单', sub: '网易云 / QQ 音乐' },
@@ -15507,7 +15575,7 @@ function renderHomeTiles() {
   var note = document.getElementById('home-rail-note');
   if (!row) return;
   var tiles = [];
-  var loggedOutHome = !homeDiscoverState.loggedIn && !hasAnyPlatformLogin();
+  var loggedOutHome = !homeDiscoverState.loggedIn && !hasHomeMusicSession();
   var weatherSongs = homeWeatherRadioState.radio && homeWeatherRadioState.radio.songs || [];
   var summary = homeListenSummary();
   if (summary.recent && tiles.length < 5) {
@@ -15556,7 +15624,8 @@ function renderHomeTiles() {
 }
 function renderHomeDiscover() {
   var sub = document.getElementById('home-subtitle');
-  var loggedOutHome = !homeDiscoverState.loggedIn && !hasAnyPlatformLogin();
+  var loggedOutHome = !homeDiscoverState.loggedIn && !hasHomeMusicSession();
+  var appleHome = homeDiscoverState.mode === 'apple';
   var weather = homeWeatherRadioState.weather;
   var radio = homeWeatherRadioState.radio;
   var weatherLocation = weather && weather.location && weather.location.name || homeWeatherRadioState.city || '上海';
@@ -15567,7 +15636,9 @@ function renderHomeDiscover() {
   if (weatherKicker) weatherKicker.textContent = 'Mineradio · Your Library';
   if (sub) {
     if (loggedOutHome) sub.textContent = '登录后会把你的歌单、常听歌手和最近播放放在这里；也可以直接搜索或导入本地音乐。';
-    else sub.textContent = '从你的歌单、最近播放和常听歌手开始，天气电台放在需要氛围的时候再开。';
+    else sub.textContent = appleHome
+      ? '已连接系统 Apple Music：歌单、最近播放和偏好推荐都可以直接在 Mineradio 播放。'
+      : '从你的歌单、最近播放和常听歌手开始，天气电台放在需要氛围的时候再开。';
   }
   if (weatherMeta) {
     var meta = [];
@@ -15602,7 +15673,9 @@ function renderHomeDiscover() {
   var libSub = document.getElementById('home-library-sub');
   if (weatherCardTitle) weatherCardTitle.textContent = '我的歌单';
   if (weatherCardSub) {
-    weatherCardSub.textContent = playlistItem ? (((playlistItem.trackCount || 0) ? playlistItem.trackCount + ' 首 · ' : '') + (playlistItem.creator || '打开左侧歌单库')) : '打开左侧歌单库';
+    weatherCardSub.textContent = playlistItem
+      ? (((playlistItem.trackCount || 0) ? playlistItem.trackCount + ' 首 · ' : '') + (playlistItem.creator || '打开左侧歌单库'))
+      : (appleHome ? '读取系统 Music.app 歌单' : '打开左侧歌单库');
   }
   if (continueTitle) continueTitle.textContent = summary.recent ? summary.recent.name : '继续听';
   if (continueSub) continueSub.textContent = summary.recent ? (summary.recent.artist || summary.recent.source || '最近播放') : '最近播放会出现在这里';
@@ -15623,9 +15696,13 @@ function renderHomeDiscover() {
     setHomeArt('home-library-art', '', 280);
   } else {
     if (dailyTitle) dailyTitle.textContent = daily ? daily.name : '每日推荐';
-    if (dailySub) dailySub.textContent = daily ? ((daily.artist || songSourceLabel(daily) || '今日歌曲') + ' · 点击播放今日队列') : '同步你的今日歌曲';
+    if (dailySub) dailySub.textContent = daily
+      ? ((daily.artist || songSourceLabel(daily) || '今日歌曲') + (appleHome ? ' · Apple Music 每日精选' : ' · 点击播放今日队列'))
+      : (appleHome ? '从系统音乐库生成今日队列' : '同步你的今日歌曲');
     if (privateTitle) privateTitle.textContent = cardSongB ? cardSongB.name : '私人雷达';
-    if (privateSub) privateSub.textContent = cardSongB ? (cardSongB.artist || songSourceLabel(cardSongB) || '推荐歌曲') : (homeDiscoverState.songs.length + ' 首 · 根据今日推荐与常听偏好');
+    if (privateSub) privateSub.textContent = cardSongB
+      ? ((cardSongB.artist || songSourceLabel(cardSongB) || '推荐歌曲') + (appleHome ? ' · 来自你的音乐库' : ''))
+      : (homeDiscoverState.songs.length + ' 首 · 根据今日推荐与常听偏好');
     if (libTitle) libTitle.textContent = cardSongC ? cardSongC.name : (summary.topArtist ? summary.topArtist.name : '更多歌曲');
     if (libSub) libSub.textContent = cardSongC ? (cardSongC.artist || songSourceLabel(cardSongC) || '推荐歌曲') : (summary.topArtist ? ('歌手偏好 · ' + summary.topArtist.plays + ' 次') : '播放几首后生成你的偏好');
     setHomeArt('home-weather-art', (userPlaylists[0] && userPlaylists[0].cover) || (playlistItem && playlistItem.cover) || daily && daily.cover, 280);
@@ -15645,6 +15722,10 @@ async function loadHomeDiscover(force) {
   homeDiscoverState.error = '';
   renderHomeDiscover();
   try {
+    if (shouldUseAppleMusicHome()) {
+      await loadAppleMusicHomeDiscover(token);
+      return;
+    }
     var data = await apiJson('/api/discover/home?t=' + Date.now());
     if (token !== homeDiscoverToken) return;
     homeDiscoverState.loggedIn = !!(data && data.loggedIn);
@@ -15663,6 +15744,93 @@ async function loadHomeDiscover(force) {
       renderHomeDiscover();
     }
   }
+}
+function appleHomePlaylistPriority(playlist) {
+  var name = String(playlist && playlist.name || '').toLowerCase();
+  var score = 0;
+  if (/喜爱|喜欢|favorite|favourite|love/.test(name)) score += 120;
+  if (/^音乐$|^music$/.test(name)) score += 90;
+  if (playlist && String(playlist.specialKind || '').toLowerCase() === 'music') score += 70;
+  if (playlist && playlist.smart) score += 15;
+  score += Math.min(40, Number(playlist && playlist.trackCount) || 0) / 2;
+  return score;
+}
+function rotateAppleHomeSongsForToday(songs) {
+  songs = (songs || []).slice();
+  if (songs.length < 2) return songs;
+  var dayKey = new Date().toISOString().slice(0, 10);
+  var seed = dayKey.split('').reduce(function(sum, ch){ return sum + ch.charCodeAt(0); }, 0);
+  var summary = homeListenSummary();
+  if (summary.topArtist && summary.topArtist.name) {
+    var preferred = songs.filter(function(song){ return String(song.artist || '').indexOf(summary.topArtist.name) >= 0; });
+    var rest = songs.filter(function(song){ return preferred.indexOf(song) < 0; });
+    songs = preferred.concat(rest);
+  }
+  var shift = seed % songs.length;
+  return songs.slice(shift).concat(songs.slice(0, shift));
+}
+function appleHomeSongMatches(source, candidate) {
+  function norm(value) {
+    return String(value || '').toLowerCase()
+      .replace(/[（(【\[].*?[）)】\]]/g, '')
+      .replace(/[\s·・,，。.!！?？'"“”‘’|\-_/]+/g, '');
+  }
+  var sourceName = norm(source && source.name);
+  var candidateName = norm(candidate && candidate.name);
+  if (!sourceName || sourceName !== candidateName) return false;
+  var sourceArtist = norm(source && source.artist);
+  var candidateArtist = norm(candidate && candidate.artist);
+  return !sourceArtist || !candidateArtist || sourceArtist.indexOf(candidateArtist) >= 0 || candidateArtist.indexOf(sourceArtist) >= 0;
+}
+async function enrichAppleHomeSongs(songs) {
+  var visibleCount = Math.min(6, songs.length);
+  var enriched = await Promise.all(songs.slice(0, visibleCount).map(async function(song){
+    try {
+      var results = await searchAppleMusicSongs([song.name, song.artist].filter(Boolean).join(' '), 8);
+      var catalog = results.find(function(candidate){ return appleHomeSongMatches(song, candidate); }) || null;
+      if (!catalog) return song;
+      return Object.assign({}, catalog, song, {
+        appleMusicId: catalog.appleMusicId || catalog.id || '',
+        cover: catalog.cover || song.cover || '',
+        url: catalog.url || '',
+        previewUrl: catalog.previewUrl || '',
+      });
+    } catch (e) {
+      return song;
+    }
+  }));
+  return enriched.concat(songs.slice(visibleCount));
+}
+async function loadAppleMusicHomeDiscover(token) {
+  if (!appleMusicPlaylists.length) await refreshUserPlaylists(true);
+  var playlists = appleMusicPlaylists.slice().sort(function(a, b){
+    return appleHomePlaylistPriority(b) - appleHomePlaylistPriority(a);
+  });
+  var candidates = playlists.filter(function(playlist){ return playlist.trackCount > 0; }).slice(0, 4);
+  var trackGroups = await Promise.all(candidates.map(function(playlist){
+    return fetchAppleMusicLibraryPlaylistTracks(playlist).catch(function(){ return []; });
+  }));
+  if (token !== homeDiscoverToken) return;
+  var seen = {};
+  var songs = [];
+  trackGroups.forEach(function(group){
+    group.forEach(function(song){
+      var key = song.appleMusicLibraryId || song.name + '|' + song.artist;
+      if (!key || seen[key]) return;
+      seen[key] = true;
+      songs.push(song);
+    });
+  });
+  songs = rotateAppleHomeSongsForToday(songs).slice(0, 48);
+  songs = await enrichAppleHomeSongs(songs);
+  if (token !== homeDiscoverToken) return;
+  homeDiscoverState.loggedIn = true;
+  homeDiscoverState.mode = 'apple';
+  homeDiscoverState.songs = songs.map(cloneSong);
+  homeDiscoverState.playlists = playlists;
+  homeDiscoverState.podcasts = [];
+  homeDiscoverState.updatedAt = Date.now();
+  homeDiscoverState.loaded = true;
 }
 function homeWeatherRadioUrl(opts) {
   opts = opts || {};
@@ -15971,7 +16139,7 @@ function updateEmptyHomeVisibility(opts) {
     setPeek(document.getElementById('search-area'), true, 'search');
     renderHomeDiscover();
     scheduleHomeWeatherLoad(opts.forceLoad ? 1400 : 2400);
-    if (!hasAnyPlatformLogin()) {
+    if (!hasHomeMusicSession()) {
       homeDiscoverState.loading = false;
       homeDiscoverState.loaded = true;
       homeDiscoverState.loggedIn = false;
@@ -16006,8 +16174,9 @@ function runHomeSearch(query, mode) {
   else renderSearchHistory();
 }
 function skipLoginAndFocusSearch() {
+  if (loginProvider === 'apple') return enterAppleMusicFromLogin();
   closeLoginModal();
-  setTimeout(function(){ runHomeSearch(''); }, 180);
+  setTimeout(function(){ runHomeSearch('', 'song'); }, 180);
 }
 function openHomeLocalImport() {
   homeForcedOpen = false;
@@ -16031,7 +16200,7 @@ async function playHomeDaily() {
   homeForcedOpen = false;
   homeSuppressed = false;
   setHomeControlsLocked(false);
-  if (!hasAnyPlatformLogin() && !homeDiscoverState.loggedIn) {
+  if (!hasHomeMusicSession() && !homeDiscoverState.loggedIn) {
     showLoginModal({ source: 'home-daily' });
     return;
   }
@@ -16054,7 +16223,7 @@ async function playHomePrivateRadio() {
   homeForcedOpen = false;
   homeSuppressed = false;
   setHomeControlsLocked(false);
-  if (!hasAnyPlatformLogin() && !homeDiscoverState.loggedIn) {
+  if (!hasHomeMusicSession() && !homeDiscoverState.loggedIn) {
     showLoginModal({ source: 'home-private' });
     return;
   }
@@ -16073,7 +16242,7 @@ async function playHomePrivateRadio() {
   }
   var item = homeDiscoverState.playlists[0];
   if (item && item.id) {
-    await loadPlaylistIntoQueueById(item.id, true, item.name || '私人雷达');
+    await loadPlaylistIntoQueueById(playlistPanelProviderId(item.provider, item.id), true, item.name || '私人雷达');
     return;
   }
   openHomeLibrary();
@@ -16099,7 +16268,7 @@ function openHomePlaylist(index) {
   homeForcedOpen = false;
   homeSuppressed = false;
   setHomeControlsLocked(false);
-  if (!hasAnyPlatformLogin() && !homeDiscoverState.loggedIn) {
+  if (!hasHomeMusicSession() && !homeDiscoverState.loggedIn) {
     runHomeSearch('');
     return;
   }
@@ -16109,7 +16278,7 @@ function openHomePlaylist(index) {
     openHomeLibrary();
     return;
   }
-  loadPlaylistIntoQueueById(item.id, true, item.name || '');
+  loadPlaylistIntoQueueById(playlistPanelProviderId(item.provider, item.id), true, item.name || '');
 }
 function openHomePodcast(index) {
   homeForcedOpen = false;
@@ -16125,14 +16294,14 @@ function openHomePodcast(index) {
   loadPodcastRadioIntoQueue(item.id, true, item.name || '');
 }
 function openHomeThirdCard() {
-  if (!hasAnyPlatformLogin() && !homeDiscoverState.loggedIn) {
+  if (!hasHomeMusicSession() && !homeDiscoverState.loggedIn) {
     openHomeLocalImport();
     return;
   }
   openHomePodcast(0);
 }
 function openHomeLibrary() {
-  if (!hasAnyPlatformLogin() && !homeDiscoverState.loggedIn) {
+  if (!hasHomeMusicSession() && !homeDiscoverState.loggedIn) {
     openHomeProductGuide();
     return;
   }
@@ -16249,6 +16418,10 @@ function songFromListenRecord(record) {
     source: provider,
     type: record.type || (provider === 'qq' ? 'qq' : 'song'),
     id: record.id || record.mid || record.key || '',
+    appleMusicId: record.appleMusicId || '',
+    appleMusicLibraryId: record.appleMusicLibraryId || '',
+    appleMusicDatabaseId: Number(record.appleMusicDatabaseId) || 0,
+    appleMusicPlaylistId: record.appleMusicPlaylistId || '',
     mid: record.mid || '',
     songmid: record.mid || '',
     mediaMid: record.mediaMid || '',
@@ -16279,11 +16452,11 @@ async function playHomeRecent(record) {
 function openHomeInsight() {
   var summary = homeListenSummary();
   if (summary.topArtist && summary.topArtist.name) {
-    runHomeSearch(summary.topArtist.name);
+    runHomeSearch(summary.topArtist.name, shouldUseAppleMusicHome() ? 'apple' : undefined);
     return;
   }
   if (summary.topSong && summary.topSong.name) {
-    runHomeSearch(summary.topSong.name);
+    runHomeSearch(summary.topSong.name, shouldUseAppleMusicHome() ? 'apple' : undefined);
     return;
   }
   showToast('播放几首歌后会生成听歌画像');
@@ -16336,6 +16509,7 @@ function songDurationLabel(song) {
 }
 function songSourceLabel(song) {
   if (!song) return '未知';
+  if (isAppleMusicSong(song)) return 'Apple Music';
   if (song.provider === 'qq' || song.source === 'qq' || song.type === 'qq') return 'QQ 音乐';
   if (song.type === 'local') return '本地上传';
   if (song.type === 'podcast' || song.source === 'podcast') return '网易云播客';
@@ -16574,6 +16748,12 @@ function openTrackDetailModal(type, songOverride) {
 }
 function openArtistDetailForSong(song) {
   if (!song) { showToast('未找到歌手信息'); return; }
+  if (isAppleMusicSong(song)) {
+    var appleArtist = String(song.artist || '').split(/\s*\/\s*|\s*,\s*|、|&| feat\.? | ft\.? /i).filter(Boolean)[0] || '';
+    if (appleArtist) runHomeSearch(appleArtist, 'apple');
+    else showToast('当前歌曲缺少歌手信息');
+    return;
+  }
   if (currentArtistId(song) || currentQQArtistMid(song)) {
     openTrackDetailModal('artist', song);
     return;
@@ -16918,6 +17098,7 @@ function deleteCustomLyricForCurrent() {
 }
 function isCloudSong(song) {
   if (!song || !song.id) return false;
+  if (isAppleMusicSong(song)) return false;
   if (song.provider === 'qq' || song.source === 'qq' || song.type === 'qq') return false;
   if (song.type === 'local' || song.type === 'podcast' || song.source === 'podcast') return false;
   return !song.provider || song.provider === 'netease' || song.source === 'netease' || song.type === 'song';
@@ -17007,7 +17188,9 @@ function refreshSearchResultActionStates() {
 }
 async function toggleLikeSong(song) {
   if (!isCloudSong(song)) {
-    showToast(songProviderKey(song) === 'qq' ? 'QQ 音乐红心同步待登录接口接入' : '本地文件暂不支持红心同步');
+    showToast(isAppleMusicSong(song)
+      ? 'Apple Music 资料库收藏暂未接入'
+      : (songProviderKey(song) === 'qq' ? 'QQ 音乐红心同步待登录接口接入' : '本地文件暂不支持红心同步'));
     return;
   }
   if (!ensureLoggedInForAction()) return;
@@ -17040,7 +17223,9 @@ function toggleLikeQueueIndex(i) { if (playQueue[i]) toggleLikeSong(playQueue[i]
 function toggleLikeDetailSong(song) { toggleLikeSong(song); }
 function openCollectModal(song) {
   if (!isCloudSong(song)) {
-    showToast(songProviderKey(song) === 'qq' ? 'QQ 音乐收藏到歌单待登录接口接入' : '本地文件暂不支持收藏到网易云歌单');
+    showToast(isAppleMusicSong(song)
+      ? 'Apple Music 资料库收藏暂未接入'
+      : (songProviderKey(song) === 'qq' ? 'QQ 音乐收藏到歌单待登录接口接入' : '本地文件暂不支持收藏到网易云歌单'));
     return;
   }
   if (!ensureLoggedInForAction()) return;
@@ -17179,6 +17364,381 @@ function avatarSrc(url) {
 }
 
 // ============================================================
+//  Apple Music
+// ============================================================
+var appleMusicSystemStatus = null;
+function readAppleMusicSettings() {
+  try {
+    var raw = JSON.parse(localStorage.getItem(APPLE_MUSIC_SETTINGS_STORE_KEY) || '{}');
+    return {
+      storefront: String(raw.storefront || 'cn').trim().toLowerCase().slice(0, 2) || 'cn',
+    };
+  } catch (e) {
+    return { storefront: 'cn' };
+  }
+}
+function writeAppleMusicSettings(settings) {
+  localStorage.setItem(APPLE_MUSIC_SETTINGS_STORE_KEY, JSON.stringify({
+    storefront: String(settings.storefront || 'cn').trim().toLowerCase().slice(0, 2) || 'cn',
+  }));
+}
+function setAppleMusicStatus(message, tone) {
+  var el = document.getElementById('apple-music-status');
+  if (!el) return;
+  el.textContent = message || '';
+  el.className = 'apple-music-status' + (tone ? (' ' + tone) : '');
+}
+function openAppleMusicModal() {
+  var settings = readAppleMusicSettings();
+  var storefrontInput = document.getElementById('apple-music-storefront-input');
+  if (storefrontInput) storefrontInput.value = settings.storefront;
+  setAppleMusicStatus('正在检测系统 Music.app 会话...');
+  openGsapModal(document.getElementById('apple-music-modal'));
+  refreshAppleMusicSystemStatus().catch(function(){});
+}
+function closeAppleMusicModal() {
+  closeGsapModal(document.getElementById('apple-music-modal'));
+}
+async function refreshAppleMusicSystemStatus(updateLoginPanel) {
+  var api = window.desktopWindow;
+  var previousStatus = appleMusicSystemStatus;
+  var savedAccountName = localStorage.getItem('mineradio-apple-account-name') || '';
+  if (!api || typeof api.getAppleMusicStatus !== 'function') {
+    appleMusicSystemStatus = { ok: false, error: '仅 macOS 桌面版支持系统 Apple Music 会话' };
+  } else {
+    try {
+      appleMusicSystemStatus = await api.getAppleMusicStatus();
+      if (appleMusicSystemStatus && appleMusicSystemStatus.accessibilityTrusted
+        && !appleMusicSystemStatus.accountName && ((previousStatus && previousStatus.accountName) || savedAccountName)) {
+        appleMusicSystemStatus.accountName = (previousStatus && previousStatus.accountName) || savedAccountName;
+        appleMusicSystemStatus.signedIn = true;
+      }
+      if (appleMusicSystemStatus && appleMusicSystemStatus.accountName) {
+        localStorage.setItem('mineradio-apple-account-name', appleMusicSystemStatus.accountName);
+      }
+    } catch (e) {
+      appleMusicSystemStatus = { ok: false, error: String(e && e.message || e) };
+    }
+  }
+  var status = appleMusicSystemStatus || {};
+  var message = '';
+  var tone = '';
+  if (!status.accessibilityTrusted) {
+    message = '需要允许一次“辅助功能”权限，之后会直接使用 Music.app 已登录账户。';
+    tone = 'fail';
+  } else if (status.accountName) {
+    message = '已识别系统 Apple Music 账户：' + status.accountName;
+    tone = 'good';
+  } else if (status.ok !== false) {
+    message = '已连接系统 Music.app，可直接播放完整歌曲。';
+    tone = 'good';
+  } else {
+    message = status.error || '暂时无法连接系统 Music.app';
+    tone = 'fail';
+  }
+  setAppleMusicStatus(message, tone);
+  if (updateLoginPanel && loginProvider === 'apple') {
+    var qrStatus = document.getElementById('qr-status');
+    if (qrStatus) {
+      qrStatus.textContent = message;
+      qrStatus.className = tone === 'good' ? 'scan' : 'preview';
+    }
+  }
+  renderUserBtn();
+  var sessionBecameAvailable = !!previousStatus && hasAppleMusicSession()
+    && !(previousStatus.accessibilityTrusted && previousStatus.ok !== false);
+  if (previousStatus && hasAppleMusicSession() && (sessionBecameAvailable || !appleMusicPlaylists.length)) {
+    homeDiscoverState.loaded = false;
+    setTimeout(function(){
+      refreshUserPlaylists(sessionBecameAvailable).catch(function(){});
+      loadHomeDiscover(true).catch(function(){});
+      if (emptyHomeActive) renderHomeDiscover();
+    }, 80);
+  }
+  return status;
+}
+async function saveAndConnectAppleMusic() {
+  var storefrontInput = document.getElementById('apple-music-storefront-input');
+  var next = { storefront: String(storefrontInput && storefrontInput.value || 'cn').trim().toLowerCase().slice(0, 2) || 'cn' };
+  writeAppleMusicSettings(next);
+  var status = await refreshAppleMusicSystemStatus();
+  if (!status.accessibilityTrusted) {
+    await openAppleMusicLogin();
+  } else {
+    showToast('Apple Music 系统会话已启用');
+    setTimeout(closeAppleMusicModal, 520);
+  }
+}
+async function disconnectAppleMusic() {
+  localStorage.removeItem(APPLE_MUSIC_SETTINGS_STORE_KEY);
+  setAppleMusicStatus('已恢复默认 Apple Music 区域设置。', 'good');
+}
+async function searchAppleMusicSongs(query, limit) {
+  var settings = readAppleMusicSettings();
+  var response = await apiJson('/api/apple/search?keywords=' + encodeURIComponent(query)
+    + '&limit=' + encodeURIComponent(Math.max(1, Math.min(24, Number(limit) || 18)))
+    + '&storefront=' + encodeURIComponent(settings.storefront || 'cn'));
+  return response.songs || [];
+}
+function isAppleMusicSong(song) {
+  return !!(song && (song.provider === 'apple' || song.source === 'apple' || song.type === 'apple'));
+}
+function normalizeAppleMusicLibraryPlaylist(playlist) {
+  playlist = playlist || {};
+  return {
+    provider: 'apple',
+    source: 'apple',
+    id: String(playlist.id || ''),
+    name: String(playlist.name || 'Apple Music 歌单'),
+    trackCount: Number(playlist.trackCount) || 0,
+    creator: 'Apple Music',
+    cover: String(playlist.cover || ''),
+    subscribed: false,
+    smart: !!playlist.smart,
+    specialKind: String(playlist.specialKind || 'none'),
+  };
+}
+function normalizeAppleMusicLibraryTrack(track, playlist) {
+  track = track || {};
+  playlist = playlist || {};
+  var persistentId = String(track.id || track.persistentId || '');
+  var cloudStatus = String(track.cloudStatus || '');
+  var duration = Number(track.duration) || 0;
+  var playable = duration > 0 && !/no longer available|unknown/i.test(cloudStatus);
+  return {
+    provider: 'apple',
+    source: 'apple',
+    type: 'apple',
+    id: 'library:' + persistentId,
+    appleMusicLibraryId: persistentId,
+    appleMusicDatabaseId: Number(track.databaseId) || 0,
+    appleMusicPlaylistId: String(playlist.id || track.playlistId || ''),
+    name: String(track.name || '未知歌曲'),
+    artist: String(track.artist || track.albumArtist || ''),
+    album: String(track.album || ''),
+    duration: duration,
+    cover: String(track.cover || ''),
+    loved: !!track.loved,
+    favorited: !!track.favorited,
+    cloudStatus: cloudStatus,
+    playable: playable,
+    streamable: playable,
+  };
+}
+async function fetchAppleMusicLibraryPlaylists() {
+  var api = window.desktopWindow;
+  if (!api || typeof api.getAppleMusicLibraryPlaylists !== 'function') return [];
+  var result = await api.getAppleMusicLibraryPlaylists();
+  if (!result || result.ok === false) throw new Error(result && result.error || 'APPLE_MUSIC_PLAYLISTS_FAILED');
+  return (result.playlists || []).map(normalizeAppleMusicLibraryPlaylist);
+}
+async function fetchAppleMusicLibraryPlaylistTracks(playlist) {
+  var api = window.desktopWindow;
+  playlist = normalizeAppleMusicLibraryPlaylist(playlist);
+  if (!playlist.id || !api || typeof api.getAppleMusicLibraryPlaylistTracks !== 'function') return [];
+  var result = await api.getAppleMusicLibraryPlaylistTracks({ playlistId: playlist.id });
+  if (!result || result.ok === false) throw new Error(result && result.error || 'APPLE_MUSIC_PLAYLIST_TRACKS_FAILED');
+  return (result.tracks || [])
+    .map(function(track){ return normalizeAppleMusicLibraryTrack(track, playlist); })
+    .filter(function(song){ return song.playable; });
+}
+function AppleMusicAudioAdapter() {
+  this._mineradioExternalPlayback = true;
+  this._mineradioDisableFade = true;
+  this._events = document.createDocumentFragment();
+  this._src = '';
+  this._durationFallback = 0;
+  this._duration = 0;
+  this._currentTime = 0;
+  this._paused = true;
+  this._ended = false;
+  this._muted = false;
+  this._volume = targetVolume;
+  this._song = null;
+  this._started = false;
+  this._syncBusy = false;
+  this._seekTimer = null;
+  this._volumeTimer = null;
+  this.onended = null;
+  var self = this;
+  this._poller = setInterval(function(){ self._sync('poll'); }, 500);
+}
+AppleMusicAudioAdapter.prototype.addEventListener = function(name, listener, options) {
+  this._events.addEventListener(name, listener, options);
+};
+AppleMusicAudioAdapter.prototype.removeEventListener = function(name, listener, options) {
+  this._events.removeEventListener(name, listener, options);
+};
+AppleMusicAudioAdapter.prototype._dispatch = function(name) {
+  this._events.dispatchEvent(new Event(name));
+  if (name === 'ended' && typeof this.onended === 'function') this.onended();
+};
+AppleMusicAudioAdapter.prototype._matchesStatus = function(status) {
+  if (!status || !this._song) return false;
+  var expectedName = String(this._song.name || '').trim().toLowerCase();
+  var expectedArtist = String(this._song.artist || '').trim().toLowerCase();
+  var actualName = String(status.name || '').trim().toLowerCase();
+  var actualArtist = String(status.artist || '').trim().toLowerCase();
+  return !!expectedName && actualName === expectedName
+    && (!expectedArtist || !actualArtist || actualArtist.indexOf(expectedArtist) >= 0 || expectedArtist.indexOf(actualArtist) >= 0);
+};
+AppleMusicAudioAdapter.prototype._applyStatus = function(status, reason) {
+  var wasPaused = this._paused;
+  var wasEnded = this._ended;
+  var sameTrack = this._matchesStatus(status);
+  this._currentTime = Math.max(0, Number(status && status.position) || 0);
+  this._duration = Math.max(0, Number(status && status.duration) || this._durationFallback || 0);
+  this._paused = String(status && status.state || '').toLowerCase() !== 'playing';
+  this._ended = !!(this._started && status && status.name && !sameTrack)
+    || !!(this._duration > 0 && this._currentTime >= this._duration - 0.35 && this._paused);
+  if (reason === 'track-start') {
+    this._ended = false;
+    this._dispatch('loadedmetadata');
+    this._dispatch('durationchange');
+  }
+  this._dispatch('timeupdate');
+  if (wasPaused && !this._paused) {
+    this._dispatch('play');
+    this._dispatch('playing');
+  } else if (!wasPaused && this._paused && !this._ended) {
+    this._dispatch('pause');
+  }
+  if (!wasEnded && this._ended) this._dispatch('ended');
+};
+AppleMusicAudioAdapter.prototype._sync = async function(reason) {
+  if (this._syncBusy) return;
+  var api = window.desktopWindow;
+  if (!api || (typeof api.getAppleMusicPlaybackStatus !== 'function' && typeof api.getAppleMusicStatus !== 'function')) return;
+  this._syncBusy = true;
+  try {
+    var status = typeof api.getAppleMusicPlaybackStatus === 'function'
+      ? await api.getAppleMusicPlaybackStatus()
+      : await api.getAppleMusicStatus();
+    if (status && status.ok !== false) this._applyStatus(status, reason);
+  } catch (e) {
+  } finally {
+    this._syncBusy = false;
+  }
+};
+AppleMusicAudioAdapter.prototype.setTrack = function(song) {
+  this._src = 'applemusic-system://' + String(song && (song.appleMusicLibraryId || song.appleMusicId || song.id) || '');
+  this._durationFallback = normalizePlaybackDurationSeconds(song && song.duration);
+  this._duration = this._durationFallback;
+  this._currentTime = 0;
+  this._song = song || null;
+  this._started = false;
+  this._ended = false;
+  this._dispatch('loadedmetadata');
+  this._dispatch('durationchange');
+};
+AppleMusicAudioAdapter.prototype.play = async function() {
+  var api = window.desktopWindow;
+  if (!api || typeof api.playAppleMusicTrack !== 'function') throw new Error('APPLE_MUSIC_BRIDGE_UNAVAILABLE');
+  this._ended = false;
+  var status = typeof api.getAppleMusicPlaybackStatus === 'function'
+    ? await api.getAppleMusicPlaybackStatus()
+    : (typeof api.getAppleMusicStatus === 'function' ? await api.getAppleMusicStatus() : null);
+  if (this._started && this._matchesStatus(status)) {
+    var resume = await api.controlAppleMusic({ action: 'play' });
+    if (!resume || resume.ok === false) throw new Error(resume && resume.error || 'APPLE_MUSIC_PLAY_FAILED');
+    await this._sync('resume');
+    return;
+  }
+  var song = this._song || {};
+  var result = song.appleMusicLibraryId && typeof api.playAppleMusicLibraryTrack === 'function'
+    ? await api.playAppleMusicLibraryTrack({
+        playlistId: String(song.appleMusicPlaylistId || ''),
+        trackId: String(song.appleMusicLibraryId || ''),
+        databaseId: Number(song.appleMusicDatabaseId) || 0,
+      })
+    : await api.playAppleMusicTrack({
+        trackId: String(song.appleMusicId || song.id || ''),
+        query: [song.name, song.artist].filter(Boolean).join(' '),
+        url: String(song.url || ''),
+      });
+  if (!result || result.ok === false) {
+    var code = String(result && result.error || 'APPLE_MUSIC_PLAY_FAILED');
+    if (code === 'ACCESSIBILITY_REQUIRED') {
+      setAppleMusicStatus('请在系统设置中允许 Mineradio 的辅助功能权限，然后重试。', 'fail');
+      openAppleMusicModal();
+    }
+    throw new Error(code);
+  }
+  this._started = true;
+  this._applyStatus(result.status || {
+    state: 'playing',
+    position: 0,
+    duration: this._durationFallback,
+    name: song.name,
+    artist: song.artist,
+  }, 'track-start');
+};
+AppleMusicAudioAdapter.prototype.pause = function() {
+  var api = window.desktopWindow;
+  var result = api && typeof api.controlAppleMusic === 'function'
+    ? api.controlAppleMusic({ action: 'pause' })
+    : Promise.resolve({ ok: false });
+  this._paused = true;
+  this._dispatch('pause');
+  return result;
+};
+AppleMusicAudioAdapter.prototype.load = function() {
+  this._dispatch('loadedmetadata');
+  this._dispatch('durationchange');
+};
+Object.defineProperties(AppleMusicAudioAdapter.prototype, {
+  src: { get: function(){ return this._src; }, set: function(value){ this._src = String(value || ''); } },
+  paused: { get: function(){ return this._paused; } },
+  ended: { get: function(){ return this._ended; } },
+  duration: { get: function(){ return this._duration || this._durationFallback || 0; } },
+  currentTime: {
+    get: function(){ return this._currentTime || 0; },
+    set: function(value){
+      value = Math.max(0, Number(value) || 0);
+      this._currentTime = value;
+      clearTimeout(this._seekTimer);
+      var api = window.desktopWindow;
+      this._seekTimer = setTimeout(function(){
+        if (api && typeof api.controlAppleMusic === 'function') api.controlAppleMusic({ action: 'seek', value: value }).catch(function(){});
+      }, 60);
+    },
+  },
+  volume: {
+    get: function(){ return this._volume; },
+    set: function(value){
+      this._volume = clampRange(Number(value) || 0, 0, 1);
+      clearTimeout(this._volumeTimer);
+      var self = this;
+      var api = window.desktopWindow;
+      this._volumeTimer = setTimeout(function(){
+        if (api && typeof api.controlAppleMusic === 'function') {
+          api.controlAppleMusic({ action: 'volume', value: (self._muted ? 0 : self._volume) * 100 }).catch(function(){});
+        }
+      }, 80);
+    },
+  },
+  muted: {
+    get: function(){ return this._muted; },
+    set: function(value){
+      this._muted = !!value;
+      this.volume = this._volume;
+    },
+  },
+});
+function getAppleMusicAudioAdapter() {
+  if (!appleMusicAudioAdapter) appleMusicAudioAdapter = new AppleMusicAudioAdapter();
+  return appleMusicAudioAdapter;
+}
+function useHtmlAudioElement() {
+  if (!htmlAudioElement) {
+    htmlAudioElement = new Audio();
+    htmlAudioElement.crossOrigin = 'anonymous';
+  }
+  audio = htmlAudioElement;
+  return audio;
+}
+
+// ============================================================
 //  搜索
 // ============================================================
 var searchTimer = null;
@@ -17267,6 +17827,7 @@ function updateSearchModeTabs() {
   var songBtn = document.getElementById('search-mode-song');
   var neteaseBtn = document.getElementById('search-mode-netease');
   var qqBtn = document.getElementById('search-mode-qq');
+  var appleBtn = document.getElementById('search-mode-apple');
   var podcastBtn = document.getElementById('search-mode-podcast');
   if (songBtn) {
     songBtn.classList.toggle('active', searchMode === 'song');
@@ -17280,6 +17841,10 @@ function updateSearchModeTabs() {
     qqBtn.classList.toggle('active', searchMode === 'qq');
     qqBtn.setAttribute('aria-selected', searchMode === 'qq' ? 'true' : 'false');
   }
+  if (appleBtn) {
+    appleBtn.classList.toggle('active', searchMode === 'apple');
+    appleBtn.setAttribute('aria-selected', searchMode === 'apple' ? 'true' : 'false');
+  }
   if (podcastBtn) {
     podcastBtn.classList.toggle('active', searchMode === 'podcast');
     podcastBtn.setAttribute('aria-selected', searchMode === 'podcast' ? 'true' : 'false');
@@ -17287,13 +17852,18 @@ function updateSearchModeTabs() {
   if ($input) {
     $input.placeholder = searchMode === 'podcast'
       ? '搜索播客、电台...'
-      : (searchMode === 'qq' ? '搜索 QQ 音乐...' : (searchMode === 'netease' ? '搜索网易云音乐...' : '搜索歌曲、歌手...'));
+      : (searchMode === 'apple'
+        ? '搜索 Apple Music...'
+        : (searchMode === 'qq' ? '搜索 QQ 音乐...' : (searchMode === 'netease' ? '搜索网易云音乐...' : '搜索歌曲、歌手...')));
   }
   requestAnimationFrame(updateSearchPillGlassDisplacementMap);
 }
 function setSearchMode(mode) {
-  mode = (mode === 'podcast' || mode === 'netease' || mode === 'qq') ? mode : 'song';
-  if (searchMode === mode) return;
+  mode = (mode === 'podcast' || mode === 'netease' || mode === 'qq' || mode === 'apple') ? mode : 'song';
+  if (searchMode === mode) {
+    updateSearchModeTabs();
+    return;
+  }
   searchMode = mode;
   updateSearchModeTabs();
   clearSearchResults();
@@ -17506,12 +18076,13 @@ document.addEventListener('click', function(e){
 updateSearchModeTabs();
 
 function songProviderKey(song) {
+  if (isAppleMusicSong(song)) return 'apple';
   if (song && (song.provider === 'qq' || song.source === 'qq' || song.type === 'qq')) return 'qq';
   return 'netease';
 }
 function songSourceTagHtml(song) {
   var key = songProviderKey(song);
-  var label = key === 'qq' ? 'QQ' : 'NE';
+  var label = key === 'apple' ? 'AM' : (key === 'qq' ? 'QQ' : 'NE');
   return '<span class="tag-source ' + key + '">' + label + '</span>';
 }
 function searchResultMetaText(song) {
@@ -17646,6 +18217,7 @@ function mergeSongSearchResults(neteaseSongs, qqSongs, limit, q) {
   return out.slice(0, limit);
 }
 async function fetchMusicSearchResults(q, mode) {
+  if (mode === 'apple') return searchAppleMusicSongs(q);
   if (mode === 'qq') {
     var qqOnly = await apiJson('/api/qq/search?keywords=' + encodeURIComponent(q) + '&limit=12');
     return mergeSongSearchResults([], qqOnly.songs || [], 18, q);
@@ -17673,6 +18245,10 @@ function renderSongSearchResults(songs) {
     var imgTag = thumb
       ? '<img src="' + thumb + '" alt="" loading="lazy" onerror="this.style.opacity=0.2">'
       : '<div style="width:40px;height:40px;border-radius:6px;background:rgba(255,255,255,0.06);flex-shrink:0"></div>';
+    var sourceActions = isAppleMusicSong(s)
+      ? '<button class="song-action-btn" title="在 Music.app 打开完整歌曲" onclick="event.stopPropagation();openAppleMusicSong(playlist[' + i + '])"><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5"/><path d="M10 14 19 5"/><path d="M19 13v6H5V5h6"/></svg></button>'
+      : '<button class="song-action-btn' + (isSongLiked(s) ? ' liked' : '') + '" data-like-index="' + i + '" title="' + (isSongLiked(s) ? '取消红心' : '红心喜欢') + '" onclick="event.stopPropagation();toggleLikeSearchResult(' + i + ')">' + heartIconSvg() + '</button>' +
+        '<button class="song-action-btn" title="收藏到歌单" onclick="event.stopPropagation();collectSearchResult(' + i + ')">' + playlistPlusIconSvg() + '</button>';
     return '<div class="search-result ' + sourceClass + '">' +
       '<div style="display:flex;align-items:center;gap:12px;flex:1;min-width:0" onclick="playSearchResult(' + i + ')">' +
         imgTag +
@@ -17681,8 +18257,7 @@ function renderSongSearchResults(songs) {
           '<div class="search-result-meta">' + searchResultMetaHtml(s, i) + '</div>' +
         '</div>' +
       '</div>' +
-      '<button class="song-action-btn' + (isSongLiked(s) ? ' liked' : '') + '" data-like-index="' + i + '" title="' + (isSongLiked(s) ? '取消红心' : '红心喜欢') + '" onclick="event.stopPropagation();toggleLikeSearchResult(' + i + ')">' + heartIconSvg() + '</button>' +
-      '<button class="song-action-btn" title="收藏到歌单" onclick="event.stopPropagation();collectSearchResult(' + i + ')">' + playlistPlusIconSvg() + '</button>' +
+      sourceActions +
       '<button class="add-btn" title="下一首播放" onclick="event.stopPropagation();queueSearchResult(' + i + ')">+</button>' +
     '</div>';
   }).join('');
@@ -17719,7 +18294,14 @@ async function doSearch(q, opts) {
     rememberSearchQuery(q);
     renderSongSearchResults(songs);
     if (opts.autoPlayFirst) playSearchResult(0);
-  } catch (err) { console.error('Search:', err); }
+  } catch (err) {
+    console.error('Search:', err);
+    if (requestSeq !== searchRequestSeq) return;
+    playlist = [];
+    searchLastResultQuery = '';
+    $results.innerHTML = '<div class="search-empty">' + escHtml(err && err.message ? err.message : '搜索失败') + '</div>';
+    $results.classList.add('show');
+  }
 }
 
 // ============================================================
@@ -17727,6 +18309,7 @@ async function doSearch(q, opts) {
 // ============================================================
 function initAudio() {
   if (audioReady) return;
+  if (!audio || audio._mineradioExternalPlayback) useHtmlAudioElement();
   audioCtx = new (window.AudioContext || window.webkitAudioContext)();
   source = audioCtx.createMediaElementSource(audio);
   analyser = audioCtx.createAnalyser();
@@ -17841,6 +18424,7 @@ function clearAudioFadeTimers() {
   }
 }
 function currentAudioOutputGain() {
+  if (audio && audio._mineradioExternalPlayback && isFinite(audio.volume)) return clampRange(Number(audio.volume), 0, 1);
   if (gainNode && gainNode.gain && isFinite(gainNode.gain.value)) return clampRange(Number(gainNode.gain.value), 0, 1);
   if (audio && isFinite(audio.volume)) return clampRange(Number(audio.volume), 0, 1);
   return clampRange(targetVolume, 0, 1);
@@ -17874,7 +18458,9 @@ function holdAudioOutputGain(now) {
 function setAudioOutputGainImmediate(value) {
   value = normalizeAudioFadeTarget(value);
   clearAudioFadeTimers();
-  if (gainNode && audioCtx) {
+  if (audio && audio._mineradioExternalPlayback) {
+    audio.volume = value;
+  } else if (gainNode && audioCtx) {
     var now = audioCtx.currentTime || 0;
     gainNode.gain.cancelScheduledValues(now);
     gainNode.gain.setValueAtTime(value, now);
@@ -17887,6 +18473,20 @@ function rampAudioOutputGain(value, durationMs) {
   durationMs = Math.max(0, Number(durationMs) || 0);
   clearAudioFadeTimers();
   var serial = audioFadeSerial;
+  if (audio && audio._mineradioExternalPlayback) {
+    var externalFrom = currentAudioOutputGain();
+    var externalStarted = performance.now();
+    function tickExternalAudioFade(nowMs) {
+      if (serial !== audioFadeSerial || !audio || !audio._mineradioExternalPlayback) return;
+      var t = durationMs ? clampRange((nowMs - externalStarted) / durationMs, 0, 1) : 1;
+      var eased = 1 - Math.pow(1 - t, 3);
+      audio.volume = externalFrom + (value - externalFrom) * eased;
+      if (t < 1) audioElementFadeFrame = requestAnimationFrame(tickExternalAudioFade);
+      else audioElementFadeFrame = 0;
+    }
+    audioElementFadeFrame = requestAnimationFrame(tickExternalAudioFade);
+    return;
+  }
   if (gainNode && audioCtx) {
     var now = audioCtx.currentTime || 0;
     holdAudioOutputGain(now);
@@ -17928,6 +18528,14 @@ function restorePlaybackGain() {
 }
 function fadeOutAndPauseAudio() {
   if (!audio || audio.paused) return Promise.resolve(false);
+  if (audio._mineradioDisableFade) {
+    try {
+      return Promise.resolve(audio.pause()).then(function(){ return true; });
+    } catch (pauseErr) {
+      console.warn('[TogglePlayPause]', pauseErr);
+      return Promise.resolve(false);
+    }
+  }
   var serial = ++audioFadeSerial;
   rampAudioOutputGain(0, AUDIO_FADE_OUT_MS);
   return new Promise(function(resolve) {
@@ -17947,9 +18555,9 @@ function fadeOutAndPauseAudio() {
 function applyVolumeToAudio() {
   if (audio) {
     audio.muted = false;
-    audio.volume = gainNode ? 1 : targetVolume;
+    audio.volume = (audio._mineradioExternalPlayback || !gainNode) ? targetVolume : 1;
   }
-  if (gainNode && audioCtx) {
+  if (gainNode && audioCtx && !(audio && audio._mineradioExternalPlayback)) {
     var now = audioCtx.currentTime || 0;
     gainNode.gain.cancelScheduledValues(now);
     gainNode.gain.setTargetAtTime(targetVolume, now, 0.025);
@@ -18044,6 +18652,7 @@ function bindVolumeControls() {
 // ============================================================
 function queueItemKey(song) {
   if (!song) return '';
+  if (isAppleMusicSong(song)) return 'apple:' + (song.appleMusicLibraryId || song.appleMusicId || song.id || (song.name + '|' + song.artist));
   if (song.provider === 'qq' || song.source === 'qq' || song.type === 'qq') return 'qq:' + (song.mid || song.songmid || song.id || (song.name + '|' + song.artist));
   if (song.type === 'podcast' && song.programId) return 'podcast:' + song.programId;
   if (song.localKey) return 'local:' + song.localKey;
@@ -18133,10 +18742,12 @@ function playSearchResult(i) {
 var firstPlayDone = false;
 
 function playbackProviderLabel(song) {
-  return songProviderKey(song) === 'qq' ? 'QQ 音乐' : '网易云';
+  var provider = songProviderKey(song);
+  return provider === 'apple' ? 'Apple Music' : (provider === 'qq' ? 'QQ 音乐' : '网易云');
 }
 function playbackLoginProvider(song) {
-  return songProviderKey(song) === 'qq' ? 'qq' : 'netease';
+  var provider = songProviderKey(song);
+  return provider === 'apple' ? 'apple' : (provider === 'qq' ? 'qq' : 'netease');
 }
 function playbackRestrictionMessage(song, data) {
   data = data || {};
@@ -18387,6 +18998,126 @@ function scheduleAudioResumePosition(media, seconds, token) {
   applyResume();
 }
 
+function openAppleMusicSong(song) {
+  song = song || currentCoverSong();
+  if (!song || !isAppleMusicSong(song)) return;
+  var url = String(song.url || '');
+  if (!url && song.appleMusicLibraryId) {
+    if (window.desktopWindow && typeof window.desktopWindow.openAppleMusicApp === 'function') {
+      window.desktopWindow.openAppleMusicApp().catch(function(){});
+      return;
+    }
+  }
+  if (!url) {
+    var storefront = readAppleMusicSettings().storefront || 'cn';
+    url = 'https://music.apple.com/' + storefront + '/song/' + encodeURIComponent(song.appleMusicId || song.id || '');
+  }
+  var appUrl = url.replace(/^https:\/\/music\.apple\.com\//i, 'music://music.apple.com/');
+  var popup = window.open(appUrl, '_blank');
+  if (!popup) showToast('无法打开系统 Music.app');
+}
+async function playAppleMusicPreview(song, idx, token, opts, playbackContext) {
+  opts = opts || {};
+  if (!song.previewUrl) {
+    hideLoading();
+    openAppleMusicSong(song);
+    showToast('该歌曲没有预览，已在 Music.app 中打开');
+    return false;
+  }
+  var previewAudio = useHtmlAudioElement();
+  audioFadeSerial++;
+  clearAudioFadeTimers();
+  previewAudio.pause();
+  audio = previewAudio;
+  bindPlaybackProgressEvents(audio);
+  applyVolumeToAudio();
+  var proxyAudioUrl = '/api/audio?url=' + encodeURIComponent(song.previewUrl);
+  audio.src = proxyAudioUrl;
+  audio.onended = function(){
+    if (token !== trackSwitchToken) return;
+    finalizeListenSession(true);
+    if (playMode === 'single') setTimeout(function(){ playQueueAt(currentIdx, { autoRepeat: true }); }, 0);
+    else setTimeout(nextTrack, 0);
+  };
+  scheduleAudioResumePosition(audio, opts.resumeAt, token);
+  audio.load();
+  currentBeatMap = null;
+  beatMapNextIdx = 0;
+  resetAudioVisualState();
+  resetBeatCameraSync(0);
+  cancelBeatAnalysisTimer();
+  beatMapToken++;
+  scheduleBeatAnalysis('apple-preview:' + (song.appleMusicId || song.id), proxyAudioUrl, beatMapToken, song);
+  var trialText = document.getElementById('trial-text');
+  var trialAction = document.getElementById('trial-login-btn');
+  if (trialText) trialText.textContent = 'Apple Music 官方预览 · 完整歌曲在 Music.app 播放';
+  if (trialAction) {
+    trialAction.style.display = '';
+    trialAction.textContent = '在 Music 打开';
+    trialAction.onclick = function(){ openAppleMusicSong(song); };
+  }
+  document.getElementById('trial-banner').classList.add('show');
+  var playbackStarted = await playAudio({ silent: false });
+  if (!playbackStarted || token !== trackSwitchToken) return false;
+  beginListenSession(song, playbackContext);
+  var previewLyricLines = withLyricFallback([]);
+  setOriginalLyricsState(previewLyricLines, false, 'fallback');
+  applyPreferredLyricsForCurrent(true);
+  safeRenderQueuePanel('play-apple-preview', { scrollCurrent: miniQueueOpen });
+  scheduleShelfRebuild('play-apple-preview', true);
+  suppressShelfPreviewForPlaybackSwitch();
+  return true;
+}
+async function playAppleMusicTrack(song, idx, token, opts, playbackContext) {
+  opts = opts || {};
+  var api = window.desktopWindow;
+  if (!api || typeof api.playAppleMusicTrack !== 'function') {
+    return playAppleMusicPreview(song, idx, token, opts, playbackContext);
+  }
+  audio = getAppleMusicAudioAdapter();
+  audio.setTrack(song);
+  bindPlaybackProgressEvents(audio);
+  applyVolumeToAudio();
+  audio.onended = function(){
+    if (token !== trackSwitchToken) return;
+    finalizeListenSession(true);
+    if (playMode === 'single') setTimeout(function(){ playQueueAt(currentIdx, { autoRepeat: true }); }, 0);
+    else setTimeout(nextTrack, 0);
+  };
+  if (Number(opts.resumeAt) > 0) audio.currentTime = Number(opts.resumeAt);
+  updatePlaybackProgressUi();
+
+  currentBeatMap = null;
+  beatMapNextIdx = 0;
+  resetAudioVisualState();
+  resetBeatCameraSync(0);
+  cancelBeatAnalysisTimer();
+  hideBeatChip();
+  notifyDesktopLyricsBeatMapReady();
+
+  var trialText = document.getElementById('trial-text');
+  var trialAction = document.getElementById('trial-login-btn');
+  if (trialText) trialText.textContent = 'Apple Music 完整播放 · 使用系统 Music.app 已登录会话';
+  if (trialAction) {
+    trialAction.style.display = '';
+    trialAction.textContent = '显示 Music';
+    trialAction.onclick = function(){ openAppleMusicSong(song); };
+  }
+  document.getElementById('trial-banner').classList.add('show');
+
+  var playbackStarted = await attemptAudioPlay({ manual: !!opts.manual, silent: false, fade: false });
+  if (!playbackStarted || token !== trackSwitchToken) return false;
+  forcePlaybackControlsInteractive();
+  beginListenSession(song, playbackContext);
+  var appleLyricLines = withLyricFallback([]);
+  setOriginalLyricsState(appleLyricLines, false, 'fallback');
+  applyPreferredLyricsForCurrent(true);
+  safeRenderQueuePanel('play-apple-music', { scrollCurrent: miniQueueOpen });
+  scheduleShelfRebuild('play-apple-music', true);
+  suppressShelfPreviewForPlaybackSwitch();
+  return true;
+}
+
 async function playQueueAt(idx, opts) {
   opts = opts || {};
   if (idx < 0 || idx >= playQueue.length) return;
@@ -18461,6 +19192,11 @@ async function playQueueAt(idx, opts) {
 
   try {
     markPlayPhase('source-url');
+    if (isAppleMusicSong(song)) {
+      markPlayPhase('apple-music');
+      await playAppleMusicTrack(song, idx, token, opts, playbackContext);
+      return;
+    }
     var isQQPlayback = songProviderKey(song) === 'qq';
     var requestedQuality = normalizePlaybackQuality(opts.qualityOverride || playbackQuality);
     if (!isQQPlayback && requestedQuality === 'jymaster' && !hasProviderSvip('netease', loginStatus)) requestedQuality = 'hires';
@@ -18499,12 +19235,13 @@ async function playQueueAt(idx, opts) {
       document.getElementById('trial-banner').classList.add('show');
     }
     markPlayPhase('audio-element');
-    if (!audio) { audio = new Audio(); audio.crossOrigin = 'anonymous'; }
-    else {
+    var nextHtmlAudio = useHtmlAudioElement();
+    if (nextHtmlAudio.src) {
       audioFadeSerial++;
       clearAudioFadeTimers();
-      audio.pause();
+      nextHtmlAudio.pause();
     }
+    audio = nextHtmlAudio;
     bindPlaybackProgressEvents(audio);
     applyVolumeToAudio();
     var proxyAudioUrl = '/api/audio?url=' + encodeURIComponent(data.url);
@@ -18632,20 +19369,22 @@ async function attemptAudioPlay(opts) {
   opts = opts || {};
   try {
       if (!audio) return false;
-      if (!audioReady) initAudio();
-      if (opts.fade !== false) preparePlaybackFadeIn();
+      var externalPlayback = !!audio._mineradioExternalPlayback;
+      if (!externalPlayback && !audioReady) initAudio();
+      var allowFade = opts.fade !== false && !audio._mineradioDisableFade;
+      if (allowFade) preparePlaybackFadeIn();
       if (opts.manual) {
         var manualPlay = audio.play();
-        await resumeAudioAnalysis();
+        if (!externalPlayback) await resumeAudioAnalysis();
         await manualPlay;
       } else {
-        await resumeAudioAnalysis();
+        if (!externalPlayback) await resumeAudioAnalysis();
         await audio.play();
       }
-      await resumeAudioAnalysis();
+      if (!externalPlayback) await resumeAudioAnalysis();
       switchPlaybackVisualToEmily();
       playing = true; setPlayIcon(true);
-    if (opts.fade !== false) startPlaybackFadeIn();
+    if (allowFade) startPlaybackFadeIn();
     else restorePlaybackGain();
     forcePlaybackControlsInteractive();
     hideLoading();
@@ -19418,7 +20157,7 @@ function renderQueuePanel(opts) {
   renderMiniQueuePanel({ scrollCurrent: miniQueueOpen });
 }
 async function refreshUserPlaylists(force) {
-  if (!loginStatus.loggedIn && !qqLoginStatus.loggedIn) {
+  if (!loginStatus.loggedIn && !qqLoginStatus.loggedIn && !hasAppleMusicSession()) {
     resetPlaylistPanelRenderLimit();
     document.getElementById('pl-list').innerHTML = '<div style="text-align:center;padding:24px 0;color:rgba(255,255,255,.32);font-size:11.5px">登录后显示个人歌单</div>';
     var podcastListLoggedOut = document.getElementById('podcast-list');
@@ -19427,8 +20166,10 @@ async function refreshUserPlaylists(force) {
   }
   if (force) resetPlaylistPanelRenderLimit();
   var hasCachedQQPlaylists = userPlaylists.some(function(pl){ return pl && pl.provider === 'qq'; });
+  var hasCachedApplePlaylists = userPlaylists.some(function(pl){ return pl && pl.provider === 'apple'; });
   var needsQQRefresh = qqLoginStatus.loggedIn && !hasCachedQQPlaylists;
-  if (!force && !needsQQRefresh && (userPlaylists.length || myPodcastCollections.length)) {
+  var needsAppleRefresh = hasAppleMusicSession() && !hasCachedApplePlaylists;
+  if (!force && !needsQQRefresh && !needsAppleRefresh && (userPlaylists.length || myPodcastCollections.length)) {
     var cachedAnimate = isPlaylistPanelVisibleForRender();
     renderUserPlaylistsList({ animate: cachedAnimate });
     renderMyPodcastCollections({ animate: cachedAnimate });
@@ -19445,11 +20186,13 @@ async function refreshUserPlaylists(force) {
     var result = await Promise.all([
       loginStatus.loggedIn ? apiJson('/api/user/playlists') : Promise.resolve({ playlists: [] }),
       loginStatus.loggedIn ? apiJson('/api/podcast/my') : Promise.resolve({ collections: [], loggedIn: false }),
-      qqLoginStatus.loggedIn ? apiJson('/api/qq/user/playlists') : Promise.resolve({ playlists: [] })
+      qqLoginStatus.loggedIn ? apiJson('/api/qq/user/playlists') : Promise.resolve({ playlists: [] }),
+      hasAppleMusicSession() ? fetchAppleMusicLibraryPlaylists() : Promise.resolve([])
     ]);
     var neteaseLists = (result[0].playlists || []).map(function(pl){ pl.provider = 'netease'; pl.source = 'netease'; return pl; });
     qqPlaylists = (result[2].playlists || []).map(function(pl){ pl.provider = 'qq'; pl.source = 'qq'; return pl; });
-    userPlaylists = neteaseLists.concat(qqPlaylists);
+    appleMusicPlaylists = result[3] || [];
+    userPlaylists = neteaseLists.concat(qqPlaylists, appleMusicPlaylists);
     myPodcastCollections = result[1].collections || [];
     var animatePanel = isPlaylistPanelVisibleForRender();
     renderUserPlaylistsList({ animate: animatePanel, reset: true });
@@ -19459,18 +20202,23 @@ async function refreshUserPlaylists(force) {
   } catch (e) { console.warn(e); }
 }
 var playlistPanelDetailState = { key: '', loading: false, playlist: null, tracks: [], token: 0, renderLimit: PLAYLIST_DETAIL_INITIAL_RENDER };
+function normalizedPlaylistProvider(provider) {
+  return provider === 'apple' ? 'apple' : (provider === 'qq' ? 'qq' : 'netease');
+}
 function playlistPanelKey(provider, id) {
-  return (provider === 'qq' ? 'qq' : 'netease') + ':' + String(id || '');
+  return normalizedPlaylistProvider(provider) + ':' + String(id || '');
 }
 function playlistPanelProviderId(provider, id) {
-  return provider === 'qq' ? ('qq:' + id) : id;
+  provider = normalizedPlaylistProvider(provider);
+  return provider === 'apple' ? ('apple:' + id) : (provider === 'qq' ? ('qq:' + id) : id);
 }
 function playlistPanelDetailHtml(pl, provider) {
   var key = playlistPanelKey(provider, pl && pl.id);
   if (playlistPanelDetailState.key !== key) return '';
   var tracks = playlistPanelDetailState.tracks || [];
   var loading = playlistPanelDetailState.loading;
-  var cover = pl && pl.cover ? (provider === 'qq' ? pl.cover : (pl.cover + '?param=96y96')) : '';
+  provider = normalizedPlaylistProvider(provider);
+  var cover = pl && pl.cover ? (provider === 'netease' ? (pl.cover + '?param=96y96') : pl.cover) : '';
   var img = cover ? '<img class="pl-detail-cover" src="' + escHtml(cover) + '" alt="" decoding="async" onerror="this.style.opacity=0.2">' : '<div class="pl-detail-cover"></div>';
   var renderLimit = loading ? 0 : Math.max(PLAYLIST_DETAIL_INITIAL_RENDER, playlistPanelDetailState.renderLimit || PLAYLIST_DETAIL_INITIAL_RENDER);
   renderLimit = Math.min(tracks.length, renderLimit);
@@ -19494,7 +20242,7 @@ function playlistPanelDetailHtml(pl, provider) {
   }
   return '<div class="pl-inline-detail" data-pl-detail="' + escHtml(key) + '">' +
     '<div class="pl-detail-sticky">' +
-      '<div class="pl-detail-head">' + img + '<div style="flex:1;min-width:0"><div class="pl-detail-title">' + escHtml(pl.name || '歌单详情') + '</div><div class="pl-detail-sub">' + escHtml((pl.trackCount || tracks.length || 0) + ' 首 · ' + (pl.creator || (provider === 'qq' ? 'QQ 音乐' : '网易云音乐'))) + '</div></div><div class="pl-detail-count">' + (loading ? '载入中' : (renderLimit + '/' + tracks.length)) + '</div></div>' +
+      '<div class="pl-detail-head">' + img + '<div style="flex:1;min-width:0"><div class="pl-detail-title">' + escHtml(pl.name || '歌单详情') + '</div><div class="pl-detail-sub">' + escHtml((pl.trackCount || tracks.length || 0) + ' 首 · ' + (pl.creator || (provider === 'apple' ? 'Apple Music' : (provider === 'qq' ? 'QQ 音乐' : '网易云音乐')))) + '</div></div><div class="pl-detail-count">' + (loading ? '载入中' : (renderLimit + '/' + tracks.length)) + '</div></div>' +
       '<div class="pl-detail-actions"><button class="pl-detail-play" type="button" data-pl-detail-play="' + escHtml(key) + '"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>播放歌单</button><button class="fx-mini-btn ghost pl-detail-top-btn" type="button" data-pl-detail-top="1">回到顶部</button></div>' +
     '</div>' +
     '<div class="pl-detail-list">' + rows + '</div>' +
@@ -19530,9 +20278,9 @@ function scrollPlaylistPanelDetailIntoView(key) {
 }
 async function openPlaylistPanelDetail(provider, pid, title) {
   if (!pid) return;
-  provider = provider === 'qq' ? 'qq' : 'netease';
+  provider = normalizedPlaylistProvider(provider);
   var key = playlistPanelKey(provider, pid);
-  var pl = userPlaylists.find(function(item){ return playlistPanelKey(item.provider === 'qq' ? 'qq' : 'netease', item.id) === key; }) || { id: pid, provider: provider, name: title || '歌单详情' };
+  var pl = userPlaylists.find(function(item){ return playlistPanelKey(item.provider, item.id) === key; }) || { id: pid, provider: provider, name: title || '歌单详情' };
   if (playlistPanelDetailState.key === key && !playlistPanelDetailState.loading && playlistPanelDetailState.tracks.length) {
     playlistPanelDetailState.key = '';
     playlistPanelDetailState.tracks = [];
@@ -19546,9 +20294,11 @@ async function openPlaylistPanelDetail(provider, pid, title) {
   renderPlaylistPanelDetailState();
   scrollPlaylistPanelDetailIntoView(key);
   try {
-    var r = provider === 'qq'
-      ? await apiJson('/api/qq/playlist/tracks?id=' + encodeURIComponent(pid))
-      : await apiJson('/api/playlist/tracks?id=' + encodeURIComponent(pid));
+    var r = provider === 'apple'
+      ? { tracks: await fetchAppleMusicLibraryPlaylistTracks(pl) }
+      : (provider === 'qq'
+        ? await apiJson('/api/qq/playlist/tracks?id=' + encodeURIComponent(pid))
+        : await apiJson('/api/playlist/tracks?id=' + encodeURIComponent(pid)));
     if (playlistPanelDetailState.token !== token) return;
     playlistPanelDetailState.loading = false;
     playlistPanelDetailState.tracks = (r && r.tracks || []).map(cloneSong);
@@ -19568,7 +20318,7 @@ function playPlaylistPanelDetail() {
   var st = playlistPanelDetailState;
   if (!st || !st.key) return;
   var parts = st.key.split(':');
-  var provider = parts[0] === 'qq' ? 'qq' : 'netease';
+  var provider = normalizedPlaylistProvider(parts[0]);
   var pid = parts.slice(1).join(':');
   loadPlaylistIntoQueueById(playlistPanelProviderId(provider, pid), true, st.playlist && st.playlist.name || '');
 }
@@ -19638,9 +20388,9 @@ function renderUserPlaylistsList(opts) {
     return;
   }
   function playlistCardHtml(pl) {
-    var provider = pl.provider === 'qq' ? 'qq' : 'netease';
-    var providerLabel = provider === 'qq' ? 'QQ' : 'NE';
-    var thumb = pl.cover ? (provider === 'qq' ? pl.cover : (pl.cover + '?param=88y88')) : '';
+    var provider = normalizedPlaylistProvider(pl.provider);
+    var providerLabel = provider === 'apple' ? 'AM' : (provider === 'qq' ? 'QQ' : 'NE');
+    var thumb = pl.cover ? (provider === 'netease' ? (pl.cover + '?param=88y88') : pl.cover) : '';
     var imgTag = thumb ? '<img src="' + thumb + '" alt="" loading="lazy" decoding="async" onerror="this.style.opacity=0.2">' : '<div style="width:44px;height:44px;border-radius:8px;background:rgba(255,255,255,.06);flex-shrink:0"></div>';
     var key = playlistPanelKey(provider, pl.id);
     var expanded = playlistPanelDetailState.key === key ? ' expanded' : '';
@@ -19650,7 +20400,8 @@ function renderUserPlaylistsList(opts) {
     '</div>' + playlistPanelDetailHtml(pl, provider);
   }
   var groups = [
-    { key:'netease', label:'网易云歌单', items:userPlaylists.filter(function(pl){ return pl.provider !== 'qq'; }) },
+    { key:'apple', label:'Apple Music 歌单', items:userPlaylists.filter(function(pl){ return pl.provider === 'apple'; }) },
+    { key:'netease', label:'网易云歌单', items:userPlaylists.filter(function(pl){ return pl.provider !== 'qq' && pl.provider !== 'apple'; }) },
     { key:'qq', label:'QQ 音乐歌单', items:userPlaylists.filter(function(pl){ return pl.provider === 'qq'; }) }
   ];
   if (opts.reset) resetPlaylistPanelRenderLimit();
@@ -19842,11 +20593,18 @@ async function loadPlaylistIntoQueueById(id, autoplay, title) {
   updateEmptyHomeVisibility();
   showLoading();
   var qqPlaylistId = String(id || '').indexOf('qq:') === 0 ? String(id).slice(3) : '';
+  var applePlaylistId = String(id || '').indexOf('apple:') === 0 ? String(id).slice(6) : '';
   var r = null;
   try {
-    r = qqPlaylistId
-      ? await apiJson('/api/qq/playlist/tracks?id=' + encodeURIComponent(qqPlaylistId))
-      : await apiJson('/api/playlist/tracks?id=' + encodeURIComponent(id));
+    if (applePlaylistId) {
+      var applePlaylist = appleMusicPlaylists.find(function(item){ return String(item.id) === applePlaylistId; })
+        || { id: applePlaylistId, name: title || 'Apple Music 歌单' };
+      r = { playlist: applePlaylist, tracks: await fetchAppleMusicLibraryPlaylistTracks(applePlaylist) };
+    } else {
+      r = qqPlaylistId
+        ? await apiJson('/api/qq/playlist/tracks?id=' + encodeURIComponent(qqPlaylistId))
+        : await apiJson('/api/playlist/tracks?id=' + encodeURIComponent(id));
+    }
   } catch (e) {
     console.warn('[PlaylistLoadApi]', id, e);
     showToast('歌单加载失败');
@@ -19857,8 +20615,8 @@ async function loadPlaylistIntoQueueById(id, autoplay, title) {
     if (r.error) { showToast('歌单加载失败: ' + r.error); return; }
     if (!r.tracks || !r.tracks.length) { showToast('歌单为空'); return; }
     playQueue = r.tracks.map(cloneSong);
-    if (!qqPlaylistId && isLikedPlaylistContext(id, title, r.playlist)) markSongsLiked(playQueue, true);
-    if (!qqPlaylistId) syncLikeStatusForSongs(playQueue);
+    if (!qqPlaylistId && !applePlaylistId && isLikedPlaylistContext(id, title, r.playlist)) markSongsLiked(playQueue, true);
+    if (!qqPlaylistId && !applePlaylistId) syncLikeStatusForSongs(playQueue);
     currentIdx = 0;
     safeRenderQueuePanel('playlist-load');
     safeSwitchPlaylistTab('queue', 'playlist-load');
@@ -20031,8 +20789,9 @@ function handleFiles(files) {
     safeShelfRebuild('play-local-file', true);
     suppressShelfPreviewForPlaybackSwitch();
     if (firstVisualPlay) { firstPlayDone = true; tweenParticleAlpha(uniforms.uAlpha.value || 0, 1.0, 260); }
-    if (!audio) { audio = new Audio(); audio.crossOrigin = 'anonymous'; }
-    else audio.pause();
+    var localAudio = useHtmlAudioElement();
+    localAudio.pause();
+    audio = localAudio;
     bindPlaybackProgressEvents(audio);
     applyVolumeToAudio();
     audio.src = url;
@@ -21849,9 +22608,9 @@ function normalizeHotkeyEvent(e) {
 }
 function hotkeyDisplayPart(part) {
   if (part === 'Ctrl') return 'Ctrl';
-  if (part === 'Alt') return 'Alt';
+  if (part === 'Alt') return IS_MAC_DESKTOP ? 'Option' : 'Alt';
   if (part === 'Shift') return 'Shift';
-  if (part === 'Meta') return 'Win';
+  if (part === 'Meta') return IS_MAC_DESKTOP ? 'Cmd' : 'Win';
   if (part === 'Space') return 'Space';
   if (part === 'ArrowLeft') return 'Left';
   if (part === 'ArrowRight') return 'Right';
@@ -21874,7 +22633,7 @@ function hotkeyToAccelerator(hotkey) {
     if (part === 'Ctrl') return 'Control';
     if (part === 'Alt') return 'Alt';
     if (part === 'Shift') return 'Shift';
-    if (part === 'Meta') return 'Super';
+    if (part === 'Meta') return IS_MAC_DESKTOP ? 'Command' : 'Super';
     if (part === 'Space') return 'Space';
     if (part === 'ArrowLeft') return 'Left';
     if (part === 'ArrowRight') return 'Right';
@@ -23215,6 +23974,7 @@ function bindModalBackdropClose() {
     ['track-detail-modal', closeTrackDetailModal],
     ['login-modal', closeLoginModal],
     ['user-modal', closeUserModal],
+    ['apple-music-modal', closeAppleMusicModal],
     ['custom-lyric-modal', closeCustomLyricModal],
     ['update-modal', closeUpdatePanel]
   ].forEach(function(pair){
@@ -23229,10 +23989,12 @@ function bindModalBackdropClose() {
 }
 function onUserBtnClick() {
   if (hasAnyPlatformLogin()) showUserModal();
+  else if (hasAppleMusicSession()) openAppleMusicModal();
   else showLoginModal();
 }
 function platformMeta(provider) {
   if (provider === 'qq') return { key: 'qq', short: 'QQ', label: 'QQ 音乐', app: 'QQ 音乐 App', dot: 'qq' };
+  if (provider === 'apple') return { key: 'apple', short: 'AM', label: 'Apple Music', app: 'Music App', dot: 'apple' };
   return { key: 'netease', short: 'NE', label: '网易云音乐', app: '网易云音乐 App', dot: 'netease' };
 }
 function platformStatus(provider) {
@@ -23275,6 +24037,11 @@ function hasPlatformLogin(provider) {
 function hasAnyPlatformLogin() {
   return hasPlatformLogin('netease') || hasPlatformLogin('qq');
 }
+function hasAppleMusicSession() {
+  return !!(appleMusicSystemStatus
+    && appleMusicSystemStatus.accessibilityTrusted
+    && appleMusicSystemStatus.ok !== false);
+}
 function firstLoggedProvider() {
   if (hasPlatformLogin(activeAccountProvider)) return activeAccountProvider;
   if (hasPlatformLogin('netease')) return 'netease';
@@ -23285,8 +24052,8 @@ function providerAvatarSrc(provider, status) {
   status = status || platformStatus(provider) || {};
   if (status.avatar) return avatarSrc(status.avatar);
   var meta = platformMeta(provider);
-  var fill = provider === 'qq' ? '#bfd66b' : '#d95b67';
-  var bg = provider === 'qq' ? '#11150b' : '#180b0f';
+  var fill = provider === 'apple' ? '#fa586a' : (provider === 'qq' ? '#bfd66b' : '#d95b67');
+  var bg = provider === 'apple' ? '#190b10' : (provider === 'qq' ? '#11150b' : '#180b0f');
   var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96"><rect width="96" height="96" rx="48" fill="' + bg + '"/><circle cx="48" cy="48" r="34" fill="' + fill + '" opacity=".16"/><text x="48" y="56" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="' + fill + '">' + meta.short + '</text></svg>';
   return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
 }
@@ -23317,7 +24084,7 @@ async function refreshLoginStatus(force) {
       loadHomeDiscover(true);
       syncLikeStatusForSongs(playQueue.concat(playlist || []));
     } else {
-      userPlaylists = qqPlaylists.slice();
+      userPlaylists = qqPlaylists.concat(appleMusicPlaylists);
       myPodcastCollections = [];
       myPodcastItems = {};
       likedSongMap = {};
@@ -23361,9 +24128,10 @@ async function refreshQQLoginStatus() {
     qqLoginStatus = normalizeQQLoginStatus(info);
     if (!qqLoginStatus.loggedIn) {
       if (prevLogged || qqLoginWasLoggedIn) showToast(qqLoginStatus.stale ? 'QQ 音乐登录已失效' : 'QQ 音乐已掉登录');
+      var hadQQPlaylists = qqPlaylists.length || userPlaylists.some(function(pl){ return pl && pl.provider === 'qq'; });
       qqPlaylists = [];
       userPlaylists = userPlaylists.filter(function(pl){ return pl.provider !== 'qq'; });
-      homeDiscoverState.loaded = false;
+      if (prevLogged || qqLoginWasLoggedIn || hadQQPlaylists) homeDiscoverState.loaded = false;
     } else if (!userPlaylists.some(function(pl){ return pl && pl.provider === 'qq'; })) {
       homeDiscoverState.loaded = false;
       homeDiscoverState.loggedIn = true;
@@ -23409,6 +24177,13 @@ function renderUserBtn() {
     btn.innerHTML = '<img id="user-avatar" src="' + providerAvatarSrc(activeAccountProvider, st) + '">' +
                     '<span>' + escHtml(st.nickname || meta.label) + '</span>' +
                     providerVipBadge(activeAccountProvider, st, 'user-vip-tag');
+  } else if (hasAppleMusicSession()) {
+    var appleName = appleMusicSystemStatus.accountName || 'Apple Music';
+    btn.classList.add('logged-in');
+    btn.classList.remove('logged-out');
+    btn.title = appleName + ' · Apple Music 系统会话';
+    btn.innerHTML = '<img id="user-avatar" src="' + providerAvatarSrc('apple', appleMusicSystemStatus) + '">' +
+                    '<span>' + escHtml(appleName) + '</span>';
   } else {
     btn.classList.remove('logged-in');
     btn.classList.add('logged-out');
@@ -23419,7 +24194,7 @@ function renderUserBtn() {
 }
 async function showLoginModal(opts) {
   opts = opts || {};
-  if (opts.provider) loginProvider = opts.provider === 'qq' ? 'qq' : 'netease';
+  if (opts.provider) loginProvider = opts.provider === 'apple' ? 'apple' : (opts.provider === 'qq' ? 'qq' : 'netease');
   var modal = document.getElementById('login-modal');
   openGsapModal(modal);
   updateLoginProviderUi();
@@ -23430,13 +24205,14 @@ function closeLoginModal() {
   closeGsapModal(document.getElementById('login-modal'));
 }
 function setLoginProvider(provider, silent) {
-  loginProvider = provider === 'qq' ? 'qq' : 'netease';
+  loginProvider = provider === 'apple' ? 'apple' : (provider === 'qq' ? 'qq' : 'netease');
   updateLoginProviderUi();
   if (!silent && document.getElementById('login-modal').classList.contains('show')) refreshQr();
 }
 function updateLoginProviderUi() {
   var meta = platformMeta(loginProvider);
   var isQQ = loginProvider === 'qq';
+  var isApple = loginProvider === 'apple';
   var title = document.getElementById('login-modal-title');
   var desc = document.getElementById('login-modal-desc');
   var shell = document.getElementById('qr-shell');
@@ -23447,49 +24223,69 @@ function updateLoginProviderUi() {
   var qqCard = document.getElementById('qq-web-login-card');
   var neteaseBtn = document.getElementById('login-provider-netease');
   var qqBtn = document.getElementById('login-provider-qq');
+  var appleBtn = document.getElementById('login-provider-apple');
+  var bothBtn = document.getElementById('login-both-btn');
   var canOpenNeteaseWeb = !!(window.desktopWindow && typeof window.desktopWindow.openNeteaseMusicLogin === 'function');
   if (neteaseBtn) neteaseBtn.classList.toggle('active', loginProvider === 'netease');
   if (qqBtn) qqBtn.classList.toggle('active', isQQ);
-  if (title) title.textContent = '扫码登录' + meta.label;
-  if (desc) desc.innerHTML = isQQ
+  if (appleBtn) appleBtn.classList.toggle('active', isApple);
+  if (title) title.textContent = isApple ? 'Apple Music 系统会话' : ('扫码登录' + meta.label);
+  if (desc) desc.innerHTML = isApple
+    ? '直接复用系统 <b>Music.app</b> 已登录的 Apple Music 账户，在 Mineradio 内控制完整歌曲播放。'
+    : (isQQ
     ? '打开 <b>QQ 音乐官方网页登录窗口</b> 扫码，成功后会自动同步账号会话。'
     : (canOpenNeteaseWeb
       ? '打开 <b>网易云音乐官方网页登录窗口</b> 扫码，避开接口二维码风控；成功后会自动同步账号会话。'
-      : '使用 <b>网易云音乐 App</b> 扫码，可同步歌单、红心与播客。');
+      : '使用 <b>网易云音乐 App</b> 扫码，可同步歌单、红心与播客。'));
   if (shell) {
-    shell.classList.toggle('web-login-preview', isQQ || canOpenNeteaseWeb);
+    shell.classList.toggle('web-login-preview', isApple || isQQ || canOpenNeteaseWeb);
     shell.classList.toggle('qq-preview', isQQ);
-    shell.classList.toggle('netease-preview', !isQQ && canOpenNeteaseWeb);
+    shell.classList.toggle('netease-preview', !isApple && !isQQ && canOpenNeteaseWeb);
+    shell.classList.toggle('apple-preview', isApple);
   }
-  if (qqPanel) qqPanel.classList.toggle('show', isQQ && qqManualCookieOpen);
+  if (qqPanel) qqPanel.classList.toggle('show', !isApple && isQQ && qqManualCookieOpen);
   if (qqCookieToggle) {
     qqCookieToggle.classList.toggle('show', isQQ);
     qqCookieToggle.textContent = qqManualCookieOpen ? '收起导入' : '手动导入';
   }
   if (qqCard) {
-    qqCard.disabled = isQQ ? !!qqWebLoginBusy : !!neteaseWebLoginBusy;
+    qqCard.disabled = isApple ? false : (isQQ ? !!qqWebLoginBusy : !!neteaseWebLoginBusy);
     var cardMark = qqCard.querySelector('b');
     var cardLabel = qqCard.querySelector('span');
-    if (cardMark) cardMark.textContent = isQQ ? 'QQ' : 'NE';
-    if (cardLabel) cardLabel.textContent = isQQ
+    if (cardMark) cardMark.textContent = isApple ? 'AM' : (isQQ ? 'QQ' : 'NE');
+    if (cardLabel) cardLabel.textContent = isApple
+      ? '使用系统已登录账户'
+      : (isQQ
       ? (qqWebLoginBusy ? '等待扫码确认' : '打开官方扫码窗口')
-      : (neteaseWebLoginBusy ? '等待扫码确认' : '打开官方登录窗口');
+      : (neteaseWebLoginBusy ? '等待扫码确认' : '打开官方登录窗口'));
   }
   if (st) {
-    st.className = isQQ ? 'preview' : '';
-    st.textContent = isQQ
+    st.className = (isQQ || isApple) ? 'preview' : '';
+    st.textContent = isApple
+      ? (appleMusicSystemStatus && appleMusicSystemStatus.accountName
+        ? ('已识别系统账户：' + appleMusicSystemStatus.accountName)
+        : '正在检测系统 Music.app 会话')
+      : (isQQ
       ? (qqLoginStatus.loggedIn ? ('已保存 QQ 音乐会话 · ' + (qqLoginStatus.nickname || '')) : '点击“扫码登录”打开 QQ 音乐官方窗口')
-      : (canOpenNeteaseWeb ? '点击“网页登录”打开网易云官方窗口' : '正在生成二维码…');
+      : (canOpenNeteaseWeb ? '点击“网页登录”打开网易云官方窗口' : '正在生成二维码…'));
   }
   if (refreshBtn) {
-    refreshBtn.disabled = isQQ ? !!qqWebLoginBusy : !!neteaseWebLoginBusy;
-    refreshBtn.textContent = isQQ ? (qqWebLoginBusy ? '等待扫码…' : '扫码登录') : (canOpenNeteaseWeb ? (neteaseWebLoginBusy ? '等待扫码…' : '网页登录') : '刷新二维码');
-    refreshBtn.onclick = isQQ ? openQQWebLogin : (canOpenNeteaseWeb ? openNeteaseWebLogin : refreshQr);
+    refreshBtn.disabled = isApple ? false : (isQQ ? !!qqWebLoginBusy : !!neteaseWebLoginBusy);
+    refreshBtn.textContent = isApple ? '检测系统会话' : (isQQ ? (qqWebLoginBusy ? '等待扫码…' : '扫码登录') : (canOpenNeteaseWeb ? (neteaseWebLoginBusy ? '等待扫码…' : '网页登录') : '刷新二维码'));
+    refreshBtn.onclick = isApple ? openAppleMusicLogin : (isQQ ? openQQWebLogin : (canOpenNeteaseWeb ? openNeteaseWebLogin : refreshQr));
   }
+  if (bothBtn) bothBtn.style.display = isApple ? 'none' : '';
 }
 async function refreshQr() {
   stopQrPoll();
   updateLoginProviderUi();
+  if (loginProvider === 'apple') {
+    qrKey = null;
+    var appleImg = document.getElementById('qr-img');
+    if (appleImg) appleImg.src = '';
+    await refreshAppleMusicSystemStatus(true);
+    return;
+  }
   if (loginProvider === 'qq') {
     qrKey = null;
     var qqStatus = document.getElementById('qr-status');
@@ -23534,8 +24330,52 @@ function toggleQQCookiePanel() {
   updateLoginProviderUi();
 }
 function openProviderWebLogin() {
+  if (loginProvider === 'apple') return openAppleMusicLogin();
   if (loginProvider === 'qq') return openQQWebLogin();
   return openNeteaseWebLogin();
+}
+async function openAppleMusicLogin() {
+  var statusEl = document.getElementById('qr-status');
+  var api = window.desktopWindow;
+  if (!api || typeof api.getAppleMusicStatus !== 'function') {
+    if (statusEl) { statusEl.textContent = '仅 macOS 桌面版支持系统 Apple Music 会话'; statusEl.className = 'fail'; }
+    return;
+  }
+  if (statusEl) { statusEl.textContent = '正在检测系统 Music.app 会话…'; statusEl.className = 'preview'; }
+  try {
+    var status = await refreshAppleMusicSystemStatus(true);
+    if (!status.accessibilityTrusted && typeof api.requestAppleMusicAccessibility === 'function') {
+      if (statusEl) { statusEl.textContent = '请在系统设置中允许 Mineradio 的辅助功能权限…'; statusEl.className = 'preview'; }
+      await api.requestAppleMusicAccessibility();
+      await new Promise(function(resolve){ setTimeout(resolve, 500); });
+      status = await refreshAppleMusicSystemStatus(true);
+    }
+    if (status.accessibilityTrusted) {
+      if (statusEl) {
+        statusEl.textContent = status.accountName
+          ? ('已识别系统 Apple Music 账户：' + status.accountName)
+          : '已连接 Music.app，可直接点播完整歌曲';
+        statusEl.className = 'scan';
+      }
+      showToast('Apple Music 系统会话已连接');
+      if (document.getElementById('login-modal').classList.contains('show')) {
+        setTimeout(enterAppleMusicFromLogin, 260);
+      }
+    } else if (statusEl) {
+      statusEl.textContent = '权限尚未开启，请在“系统设置 > 隐私与安全性 > 辅助功能”中允许后重试';
+      statusEl.className = 'fail';
+    }
+  } catch (e) {
+    if (statusEl) { statusEl.textContent = e && e.message ? e.message : '无法连接 Music.app'; statusEl.className = 'fail'; }
+  }
+}
+function enterAppleMusicFromLogin() {
+  closeLoginModal();
+  searchMode = 'apple';
+  updateSearchModeTabs();
+  clearSearchResults();
+  setTimeout(function(){ runHomeSearch('', 'apple'); }, 180);
+  showToast('已切换到 Apple Music');
 }
 async function openNeteaseWebLogin() {
   if (neteaseWebLoginBusy) return;
@@ -23814,7 +24654,7 @@ async function doLogout() {
   loginStatus = { loggedIn: false };
   if (!hasPlatformLogin('netease') || !hasPlatformLogin('qq')) dualAccountMode = false;
   activeAccountProvider = firstLoggedProvider();
-  userPlaylists = qqPlaylists.slice();
+  userPlaylists = qqPlaylists.concat(appleMusicPlaylists);
   myPodcastCollections = [];
   myPodcastItems = {};
   likedSongMap = {};
@@ -23936,13 +24776,13 @@ function maybeRunStartupLoginGuide(source) {
   if (visualGuideActive) return;
   if (document.body.classList.contains('splash-active')) return;
   if (immersiveMode) return;
-  if (!loginStatusChecked || loginStatusCheckFailed || loginStatus.loggedIn || playing) return;
+  if (!loginStatusChecked || loginStatusCheckFailed || hasHomeMusicSession() || playing) return;
   var loginModal = document.getElementById('login-modal');
   var userModal = document.getElementById('user-modal');
   if ((loginModal && loginModal.classList.contains('show')) || (userModal && userModal.classList.contains('show'))) return;
   startupLoginGuideShown = true;
   setTimeout(function(){
-    if (loginStatus.loggedIn || playing || immersiveMode || document.body.classList.contains('splash-active')) return;
+    if (hasHomeMusicSession() || playing || immersiveMode || document.body.classList.contains('splash-active')) return;
     runLoginGuideParticles(function(){ showLoginModal({ guided: true, source: source || 'startup' }); });
   }, source === 'splash' ? 6200 : 2600);
 }
@@ -24527,7 +25367,7 @@ function markVisualGuideSeen() {
 }
 function maybeRunStartupVisualGuide(source) {
   if (visualGuideWasSeen() || visualGuideActive || immersiveMode || playing) return false;
-  if (source !== 'manual' && !hasAnyPlatformLogin()) return false;
+  if (source !== 'manual' && !hasHomeMusicSession()) return false;
   setTimeout(function(){
     if (!visualGuideWasSeen() || source === 'manual') startVisualGuide({ source: source || 'startup' });
   }, source === 'splash' ? 3600 : 1400);
@@ -26090,7 +26930,7 @@ function dismissSplash() {
       }
       requestAnimationFrame(function(){
         var guideStarted = maybeRunStartupVisualGuide('splash');
-        if (!guideStarted && !hasAnyPlatformLogin()) maybeRunStartupLoginGuide('splash');
+        if (!guideStarted && !hasHomeMusicSession()) maybeRunStartupLoginGuide('splash');
         else if (!guideStarted && !homeShown) maybeRunStartupLoginGuide('splash');
         setTimeout(maybeShowUploadTipOnce, 5200);
       });
@@ -26523,17 +27363,17 @@ if (fx.floatLayer) createFloatLayer();
 if (fx.particleLyrics) createLyricsParticles();
 if (fx.backCover) createBackCoverLayer();
 initIdleGuideCanvas();
-var startupLoginStatusPromise = Promise.all([refreshLoginStatus(), refreshQQLoginStatus()]);
+var startupLoginStatusPromise = Promise.all([refreshLoginStatus(), refreshQQLoginStatus(), refreshAppleMusicSystemStatus()]);
 startQQLoginStatusAutoRefresh();
 if (startupLoginStatusPromise && startupLoginStatusPromise.then) {
   startupLoginStatusPromise.then(function(){
-    if (hasAnyPlatformLogin()) {
+    if (hasHomeMusicSession()) {
       refreshUserPlaylists(true);
       loadHomeDiscover(true);
     }
     if (document.body.classList.contains('splash-active')) return;
-    var homeShown = updateEmptyHomeVisibility({ forceLoad: hasAnyPlatformLogin() });
-    if (!hasAnyPlatformLogin()) maybeRunStartupLoginGuide('status');
+    var homeShown = updateEmptyHomeVisibility({ forceLoad: hasHomeMusicSession() });
+    if (!hasHomeMusicSession()) maybeRunStartupLoginGuide('status');
     else if (!homeShown) maybeRunStartupLoginGuide('status');
   });
 }

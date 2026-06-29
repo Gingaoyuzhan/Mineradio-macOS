@@ -1,4 +1,4 @@
-const { app, BrowserWindow, ipcMain, shell, screen, session, globalShortcut, dialog } = require('electron');
+const { app, BrowserWindow, ipcMain, shell, screen, session, globalShortcut, dialog, Menu } = require('electron');
 const net = require('net');
 const path = require('path');
 const fs = require('fs');
@@ -32,10 +32,251 @@ const MIN_WINDOWED_HEIGHT = 540;
 const APP_NAME = 'Mineradio';
 const APP_USER_MODEL_ID = 'com.mineradio.desktop';
 const APP_ICON_ICO = path.join(__dirname, '..', 'build', 'icon.ico');
+const APP_ICON_PNG = path.join(__dirname, '..', 'build', 'icon.png');
+const APP_ICON = process.platform === 'win32' ? APP_ICON_ICO : APP_ICON_PNG;
 const NETEASE_LOGIN_PARTITION = 'persist:mineradio-netease-login';
 const NETEASE_LOGIN_URL = 'https://music.163.com/#/login';
 const QQ_LOGIN_PARTITION = 'persist:mineradio-qqmusic-login';
 const QQ_LOGIN_URL = 'https://y.qq.com/n/ryqq/profile';
+const APPLE_MUSIC_STATUS_SCRIPT = `
+const Music = Application('Music');
+let payload = { ok: true, state: 'stopped', position: 0, duration: 0, volume: 100, name: '', artist: '', album: '' };
+try {
+  const track = Music.currentTrack();
+  payload = {
+    ok: true,
+    state: String(Music.playerState()),
+    position: Number(Music.playerPosition()) || 0,
+    duration: Number(track.duration()) || 0,
+    volume: Number(Music.soundVolume()) || 0,
+    name: String(track.name() || ''),
+    artist: String(track.artist() || ''),
+    album: String(track.album() || ''),
+  };
+} catch (error) {
+  payload.error = String(error && error.message || error);
+}
+JSON.stringify(payload);
+`;
+const APPLE_MUSIC_LIBRARY_PLAYLISTS_SCRIPT = `
+const Music = Application('Music');
+function safe(fn, fallback) {
+  try {
+    const value = fn();
+    return value == null ? fallback : value;
+  } catch (error) {
+    return fallback;
+  }
+}
+const playlists = safe(() => Music.userPlaylists(), []).map((playlist) => {
+  const tracks = safe(() => playlist.tracks(), []);
+  const specialKind = String(safe(() => playlist.specialKind(), 'none'));
+  return {
+    id: String(safe(() => playlist.persistentID(), '')),
+    name: String(safe(() => playlist.name(), '')),
+    trackCount: tracks.length,
+    smart: Boolean(safe(() => playlist.smart(), false)),
+    specialKind,
+    visible: Boolean(safe(() => playlist.visible(), true)),
+  };
+}).filter((playlist) => playlist.id && playlist.name && playlist.visible);
+JSON.stringify({ ok: true, playlists });
+`;
+
+function getAppleMusicBridgePath() {
+  return path.join(app.getAppPath(), 'build', 'apple-music-bridge');
+}
+
+function execFileJson(file, args, timeout = 15000) {
+  return new Promise((resolve) => {
+    execFile(file, args, {
+      timeout,
+      maxBuffer: 1024 * 1024,
+      encoding: 'utf8',
+    }, (error, stdout, stderr) => {
+      const lines = String(stdout || '').trim().split(/\r?\n/).filter(Boolean);
+      let payload = null;
+      try { payload = lines.length ? JSON.parse(lines[lines.length - 1]) : null; } catch (e) {}
+      if (payload) {
+        if (error && payload.ok !== false) payload.ok = false;
+        if (error && !payload.error) payload.error = error.killed ? 'APPLE_MUSIC_BRIDGE_TIMEOUT' : error.message;
+        resolve(payload);
+        return;
+      }
+      resolve({
+        ok: false,
+        error: error
+          ? (error.killed ? 'APPLE_MUSIC_BRIDGE_TIMEOUT' : error.message)
+          : (String(stderr || '').trim() || 'APPLE_MUSIC_BRIDGE_INVALID_RESPONSE'),
+      });
+    });
+  });
+}
+
+function runAppleMusicBridge(args, timeout) {
+  if (process.platform !== 'darwin') {
+    return Promise.resolve({ ok: false, error: 'APPLE_MUSIC_REQUIRES_MACOS' });
+  }
+  const bridgePath = getAppleMusicBridgePath();
+  if (!fs.existsSync(bridgePath)) {
+    return Promise.resolve({ ok: false, error: 'APPLE_MUSIC_BRIDGE_MISSING' });
+  }
+  return execFileJson(bridgePath, args, timeout);
+}
+
+function runAppleMusicJxa(source, timeout = 8000) {
+  return execFileJson('/usr/bin/osascript', ['-l', 'JavaScript', '-e', source], timeout);
+}
+
+function appleMusicPlaylistTracksScript(playlistId) {
+  return `
+const Music = Application('Music');
+const playlistId = ${JSON.stringify(String(playlistId || ''))};
+function safe(fn, fallback) {
+  try {
+    const value = fn();
+    return value == null ? fallback : value;
+  } catch (error) {
+    return fallback;
+  }
+}
+const playlist = safe(() => Music.userPlaylists(), []).find((item) =>
+  String(safe(() => item.persistentID(), '')) === playlistId
+);
+if (!playlist) {
+  JSON.stringify({ ok: false, error: 'APPLE_MUSIC_PLAYLIST_NOT_FOUND', playlist: null, tracks: [] });
+} else {
+  const tracks = safe(() => playlist.tracks(), []).slice(0, 1000).map((track) => ({
+    id: String(safe(() => track.persistentID(), '')),
+    databaseId: Number(safe(() => track.databaseID(), 0)) || 0,
+    name: String(safe(() => track.name(), '')),
+    artist: String(safe(() => track.artist(), '')),
+    album: String(safe(() => track.album(), '')),
+    albumArtist: String(safe(() => track.albumArtist(), '')),
+    duration: Number(safe(() => track.duration(), 0)) || 0,
+    cloudStatus: String(safe(() => track.cloudStatus(), '')),
+    loved: Boolean(safe(() => track.loved(), false)),
+    favorited: Boolean(safe(() => track.favorited(), false)),
+  })).filter((track) => track.id && track.name);
+  JSON.stringify({
+    ok: true,
+    playlist: {
+      id: playlistId,
+      name: String(safe(() => playlist.name(), '')),
+      trackCount: tracks.length,
+      smart: Boolean(safe(() => playlist.smart(), false)),
+      specialKind: String(safe(() => playlist.specialKind(), 'none')),
+    },
+    tracks,
+  });
+}
+`;
+}
+
+function appleMusicPlayLibraryTrackScript(payload = {}) {
+  return `
+const Music = Application('Music');
+const playlistId = ${JSON.stringify(String(payload.playlistId || ''))};
+const trackId = ${JSON.stringify(String(payload.trackId || ''))};
+const databaseId = ${JSON.stringify(Math.max(0, Number(payload.databaseId) || 0))};
+function safe(fn, fallback) {
+  try {
+    const value = fn();
+    return value == null ? fallback : value;
+  } catch (error) {
+    return fallback;
+  }
+}
+let target = null;
+const playlists = safe(() => Music.userPlaylists(), []);
+const orderedPlaylists = playlists.slice().sort((a, b) => {
+  const aMatch = String(safe(() => a.persistentID(), '')) === playlistId ? 0 : 1;
+  const bMatch = String(safe(() => b.persistentID(), '')) === playlistId ? 0 : 1;
+  return aMatch - bMatch;
+});
+for (const playlist of orderedPlaylists) {
+  const tracks = safe(() => playlist.tracks(), []);
+  target = tracks.find((track) => {
+    const persistentMatch = trackId && String(safe(() => track.persistentID(), '')) === trackId;
+    const databaseMatch = databaseId > 0 && Number(safe(() => track.databaseID(), 0)) === databaseId;
+    return persistentMatch || databaseMatch;
+  }) || null;
+  if (target) break;
+}
+if (!target) {
+  JSON.stringify({ ok: false, error: 'APPLE_MUSIC_LIBRARY_TRACK_NOT_FOUND' });
+} else {
+  Music.play(target);
+  delay(0.35);
+  const current = safe(() => Music.currentTrack(), null);
+  JSON.stringify({
+    ok: true,
+    state: String(safe(() => Music.playerState(), 'stopped')),
+    position: Number(safe(() => Music.playerPosition(), 0)) || 0,
+    duration: Number(current ? safe(() => current.duration(), 0) : 0) || 0,
+    volume: Number(safe(() => Music.soundVolume(), 100)) || 0,
+    name: String(current ? safe(() => current.name(), '') : ''),
+    artist: String(current ? safe(() => current.artist(), '') : ''),
+    album: String(current ? safe(() => current.album(), '') : ''),
+  });
+}
+`;
+}
+
+async function getAppleMusicSystemStatus() {
+  const [bridge, playback] = await Promise.all([
+    runAppleMusicBridge(['status'], 5000),
+    runAppleMusicJxa(APPLE_MUSIC_STATUS_SCRIPT, 8000),
+  ]);
+  return {
+    ok: bridge.ok !== false && playback.ok !== false,
+    accessibilityTrusted: !!bridge.accessibilityTrusted,
+    signedIn: !!bridge.signedIn,
+    accountName: String(bridge.accountName || ''),
+    state: String(playback.state || 'stopped'),
+    position: Number(playback.position) || 0,
+    duration: Number(playback.duration) || 0,
+    volume: Number(playback.volume) || 0,
+    name: String(playback.name || ''),
+    artist: String(playback.artist || ''),
+    album: String(playback.album || ''),
+    error: bridge.error || playback.error || '',
+  };
+}
+
+async function getAppleMusicPlaybackStatus() {
+  const playback = await runAppleMusicJxa(APPLE_MUSIC_STATUS_SCRIPT, 8000);
+  return {
+    ok: playback.ok !== false,
+    state: String(playback.state || 'stopped'),
+    position: Number(playback.position) || 0,
+    duration: Number(playback.duration) || 0,
+    volume: Number(playback.volume) || 0,
+    name: String(playback.name || ''),
+    artist: String(playback.artist || ''),
+    album: String(playback.album || ''),
+    error: playback.error || '',
+  };
+}
+
+async function controlAppleMusic(payload = {}) {
+  const action = String(payload.action || '');
+  let command = '';
+  if (action === 'play') command = `const Music=Application('Music');Music.play();JSON.stringify({ok:true});`;
+  else if (action === 'pause') command = `const Music=Application('Music');Music.pause();JSON.stringify({ok:true});`;
+  else if (action === 'next') command = `const Music=Application('Music');Music.nextTrack();JSON.stringify({ok:true});`;
+  else if (action === 'previous') command = `const Music=Application('Music');Music.backTrack();JSON.stringify({ok:true});`;
+  else if (action === 'seek') {
+    const seconds = Math.max(0, Number(payload.value) || 0);
+    command = `const Music=Application('Music');Music.playerPosition.set(${JSON.stringify(seconds)});JSON.stringify({ok:true});`;
+  } else if (action === 'volume') {
+    const volume = Math.max(0, Math.min(100, Math.round(Number(payload.value) || 0)));
+    command = `const Music=Application('Music');Music.soundVolume.set(${JSON.stringify(volume)});JSON.stringify({ok:true});`;
+  } else {
+    return { ok: false, error: 'APPLE_MUSIC_COMMAND_INVALID' };
+  }
+  return runAppleMusicJxa(command, 8000);
+}
 
 const CHROMIUM_PERFORMANCE_SWITCHES = [
   ['autoplay-policy', 'no-user-gesture-required'],
@@ -47,9 +288,15 @@ const CHROMIUM_PERFORMANCE_SWITCHES = [
   ['disable-background-timer-throttling'],
   ['disable-renderer-backgrounding'],
   ['disable-backgrounding-occluded-windows'],
-  ['force_high_performance_gpu'],
-  ['use-angle', 'd3d11'],
 ];
+if (process.platform === 'win32') {
+  CHROMIUM_PERFORMANCE_SWITCHES.push(
+    ['force_high_performance_gpu'],
+    ['use-angle', 'd3d11'],
+  );
+} else if (process.platform === 'darwin') {
+  CHROMIUM_PERFORMANCE_SWITCHES.push(['use-angle', 'metal']);
+}
 for (const [name, value] of CHROMIUM_PERFORMANCE_SWITCHES) {
   if (value == null) app.commandLine.appendSwitch(name);
   else app.commandLine.appendSwitch(name, value);
@@ -268,6 +515,48 @@ function focusMainWindow() {
   return true;
 }
 
+function configureApplicationMenu() {
+  if (process.platform !== 'darwin') return;
+  const template = [
+    {
+      label: APP_NAME,
+      submenu: [
+        { role: 'about', label: `关于 ${APP_NAME}` },
+        { type: 'separator' },
+        { role: 'services', label: '服务' },
+        { type: 'separator' },
+        { role: 'hide', label: `隐藏 ${APP_NAME}` },
+        { role: 'hideOthers', label: '隐藏其他' },
+        { role: 'unhide', label: '全部显示' },
+        { type: 'separator' },
+        { role: 'quit', label: `退出 ${APP_NAME}` },
+      ],
+    },
+    {
+      label: '编辑',
+      submenu: [
+        { role: 'undo', label: '撤销' },
+        { role: 'redo', label: '重做' },
+        { type: 'separator' },
+        { role: 'cut', label: '剪切' },
+        { role: 'copy', label: '复制' },
+        { role: 'paste', label: '粘贴' },
+        { role: 'selectAll', label: '全选' },
+      ],
+    },
+    {
+      label: '窗口',
+      submenu: [
+        { role: 'minimize', label: '最小化' },
+        { role: 'zoom', label: '缩放' },
+        { type: 'separator' },
+        { role: 'front', label: '前置全部窗口' },
+      ],
+    },
+  ];
+  Menu.setApplicationMenu(Menu.buildFromTemplate(template));
+}
+
 function getUpdateDownloadDir() {
   return path.join(app.getPath('userData'), 'updates');
 }
@@ -417,7 +706,7 @@ async function openNeteaseMusicLoginWindow(owner) {
       autoHideMenuBar: true,
       title: '网易云音乐登录',
       backgroundColor: '#111111',
-      icon: APP_ICON_ICO,
+      icon: APP_ICON,
       webPreferences: {
         partition: NETEASE_LOGIN_PARTITION,
         contextIsolation: true,
@@ -519,7 +808,7 @@ async function openQQMusicLoginWindow(owner) {
       autoHideMenuBar: true,
       title: 'QQ 音乐登录',
       backgroundColor: '#111111',
-      icon: APP_ICON_ICO,
+      icon: APP_ICON,
       webPreferences: {
         partition: QQ_LOGIN_PARTITION,
         contextIsolation: true,
@@ -1176,6 +1465,97 @@ ipcMain.handle('qq-music-clear-login', async () => {
   return clearQQMusicLoginSession();
 });
 
+ipcMain.handle('apple-music-open-app', async () => {
+  if (process.platform !== 'darwin') return { ok: false, error: 'APPLE_MUSIC_APP_REQUIRES_MACOS' };
+  return new Promise((resolve) => {
+    execFile('/usr/bin/open', ['-a', 'Music'], (error) => {
+      resolve(error ? { ok: false, error: error.message || 'OPEN_MUSIC_APP_FAILED' } : { ok: true });
+    });
+  });
+});
+
+ipcMain.handle('apple-music-system-status', async () => {
+  if (process.platform !== 'darwin') return { ok: false, error: 'APPLE_MUSIC_REQUIRES_MACOS' };
+  return getAppleMusicSystemStatus();
+});
+
+ipcMain.handle('apple-music-playback-status', async () => {
+  if (process.platform !== 'darwin') return { ok: false, error: 'APPLE_MUSIC_REQUIRES_MACOS' };
+  return getAppleMusicPlaybackStatus();
+});
+
+ipcMain.handle('apple-music-library-playlists', async () => {
+  if (process.platform !== 'darwin') return { ok: false, error: 'APPLE_MUSIC_REQUIRES_MACOS', playlists: [] };
+  return runAppleMusicJxa(APPLE_MUSIC_LIBRARY_PLAYLISTS_SCRIPT, 15000);
+});
+
+ipcMain.handle('apple-music-library-playlist-tracks', async (_event, payload = {}) => {
+  if (process.platform !== 'darwin') return { ok: false, error: 'APPLE_MUSIC_REQUIRES_MACOS', tracks: [] };
+  const playlistId = String(payload.playlistId || '').trim();
+  if (!/^[A-F0-9]+$/i.test(playlistId)) {
+    return { ok: false, error: 'APPLE_MUSIC_PLAYLIST_ID_INVALID', tracks: [] };
+  }
+  return runAppleMusicJxa(appleMusicPlaylistTracksScript(playlistId), 20000);
+});
+
+ipcMain.handle('apple-music-play-library-track', async (_event, payload = {}) => {
+  if (process.platform !== 'darwin') return { ok: false, error: 'APPLE_MUSIC_REQUIRES_MACOS' };
+  const playlistId = String(payload.playlistId || '').trim();
+  const trackId = String(payload.trackId || '').trim();
+  const databaseId = Math.max(0, Number(payload.databaseId) || 0);
+  if (!/^[A-F0-9]+$/i.test(trackId) && !databaseId) {
+    return { ok: false, error: 'APPLE_MUSIC_LIBRARY_TRACK_ID_INVALID' };
+  }
+  if (playlistId && !/^[A-F0-9]+$/i.test(playlistId)) {
+    return { ok: false, error: 'APPLE_MUSIC_PLAYLIST_ID_INVALID' };
+  }
+  const result = await runAppleMusicJxa(appleMusicPlayLibraryTrackScript({
+    playlistId,
+    trackId,
+    databaseId,
+  }), 20000);
+  if (!result.ok) return result;
+  return { ...result, status: result };
+});
+
+ipcMain.handle('apple-music-request-accessibility', async () => {
+  const result = await runAppleMusicBridge(['request-accessibility'], 8000);
+  if (!result.accessibilityTrusted) {
+    shell.openExternal('x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility').catch(() => {});
+  }
+  return result;
+});
+
+ipcMain.handle('apple-music-play-track', async (_event, payload = {}) => {
+  if (process.platform !== 'darwin') return { ok: false, error: 'APPLE_MUSIC_REQUIRES_MACOS' };
+  const trackId = String(payload.trackId || '').trim();
+  const query = String(payload.query || '').trim().slice(0, 240);
+  if (!/^\d+$/.test(trackId) || !query) return { ok: false, error: 'APPLE_MUSIC_TRACK_INVALID' };
+
+  const url = String(payload.url || '').trim();
+  if (url) {
+    try {
+      const parsed = new URL(url);
+      if (parsed.protocol === 'https:' && parsed.hostname === 'music.apple.com') {
+        await new Promise((resolve) => {
+          execFile('/usr/bin/open', ['-a', 'Music', parsed.toString()], () => resolve());
+        });
+        await new Promise((resolve) => setTimeout(resolve, 1500));
+      }
+    } catch (e) {}
+  }
+
+  const result = await runAppleMusicBridge(['play', trackId, query], 30000);
+  if (!result.ok) return result;
+  const status = await getAppleMusicSystemStatus();
+  return { ...result, status };
+});
+
+ipcMain.handle('apple-music-control', async (_event, payload) => {
+  if (process.platform !== 'darwin') return { ok: false, error: 'APPLE_MUSIC_REQUIRES_MACOS' };
+  return controlAppleMusic(payload || {});
+});
+
 ipcMain.handle('mineradio-open-update-installer', async (_event, filePath) => {
   try {
     const target = path.resolve(String(filePath || ''));
@@ -1328,6 +1708,8 @@ async function createWindow() {
   process.env.COOKIE_FILE = path.join(app.getPath('userData'), '.cookie');
   process.env.QQ_COOKIE_FILE = path.join(app.getPath('userData'), '.qq-cookie');
   process.env.MINERADIO_UPDATE_DIR = getUpdateDownloadDir();
+  process.env.MINERADIO_BEAT_CACHE_DIR = path.join(app.getPath('userData'), 'cache', 'beatmaps');
+  process.env.MINERADIO_PLATFORM = process.platform;
   try {
     const legacyQQCookie = path.join(__dirname, '..', '.qq-cookie');
     if (fs.existsSync(legacyQQCookie)) {
@@ -1357,7 +1739,7 @@ async function createWindow() {
     hasShadow: true,
     autoHideMenuBar: true,
     title: APP_NAME,
-    icon: APP_ICON_ICO,
+    icon: APP_ICON,
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
       contextIsolation: true,
@@ -1368,7 +1750,42 @@ async function createWindow() {
   });
 
   mainWindow.webContents.setWindowOpenHandler(({ url }) => {
-    shell.openExternal(url);
+    let parsed = null;
+    try { parsed = new URL(url); } catch (e) {}
+    const host = parsed && parsed.hostname ? parsed.hostname.toLowerCase() : '';
+    const isAppleMusicAuthorization = parsed
+      && parsed.protocol === 'https:'
+      && (
+        host === 'authorize.music.apple.com'
+        || host.endsWith('.authorize.music.apple.com')
+        || host === 'buy.music.apple.com'
+        || host.endsWith('.buy.music.apple.com')
+        || host === 'appleid.apple.com'
+        || host.endsWith('.appleid.apple.com')
+      );
+    if (isAppleMusicAuthorization) {
+      return {
+        action: 'allow',
+        overrideBrowserWindowOptions: {
+          width: 700,
+          height: 760,
+          minWidth: 620,
+          minHeight: 640,
+          parent: mainWindow,
+          modal: false,
+          autoHideMenuBar: true,
+          title: 'Apple Music 授权',
+          backgroundColor: '#111111',
+          icon: APP_ICON,
+          webPreferences: {
+            contextIsolation: true,
+            nodeIntegration: false,
+            sandbox: true,
+          },
+        },
+      };
+    }
+    shell.openExternal(url).catch(() => {});
     return { action: 'deny' };
   });
 
@@ -1439,6 +1856,10 @@ if (!gotSingleInstanceLock) {
   });
 
   app.whenReady().then(async () => {
+    configureApplicationMenu();
+    if (process.platform === 'darwin' && app.dock && fs.existsSync(APP_ICON_PNG)) {
+      app.dock.setIcon(APP_ICON_PNG);
+    }
     screen.on('display-metrics-changed', () => {
       positionDesktopLyricsWindow();
       positionWallpaperWindow();
